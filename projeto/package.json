@@ -1,0 +1,53 @@
+{
+  "name": "lume-estoque",
+  "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "node:versao": "node -v",
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test --watch=false",
+    "teste:componente": "node scripts/teste-componente.mjs",
+    "lint": "ng lint",
+    "formatar": "prettier --write .",
+    "formatar:verificar": "prettier --check ."
+  },
+  "dependencies": {
+    "@angular/cdk": "22.3.4",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/localize": "22.3.4",
+    "@angular/material": "22.3.4",
+    "@angular/material-date-fns-adapter": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "date-fns": "4.4.0",
+    "echarts": "6.1.0",
+    "material-symbols": "0.51.0",
+    "ngx-echarts": "22.0.0",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@eslint/js": "10.0.1",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "angular-eslint": "22.9.0",
+    "eslint": "10.17.0",
+    "node": "24.24.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

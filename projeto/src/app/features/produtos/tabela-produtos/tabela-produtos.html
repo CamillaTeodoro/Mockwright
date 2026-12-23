@@ -1,0 +1,77 @@
+<div class="rolagem">
+  <table mat-table [dataSource]="produtos()" aria-label="Produtos" i18n-aria-label>
+    <ng-container matColumnDef="produto">
+      <th mat-header-cell *matHeaderCellDef i18n>Produto</th>
+      <td mat-cell *matCellDef="let produto">
+        <app-celula-produto
+          [nome]="produto.nome"
+          [sku]="produto.sku"
+          [imagemUrl]="produto.imagemUrl"
+        />
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="categoria">
+      <th mat-header-cell *matHeaderCellDef i18n>Categoria</th>
+      <td mat-cell *matCellDef="let produto">
+        <span class="categoria celula-truncada" [matTooltip]="produto.categoria">{{
+          produto.categoria
+        }}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="estoque">
+      <th mat-header-cell *matHeaderCellDef i18n>Estoque</th>
+      <td mat-cell *matCellDef="let produto">
+        <app-barra-estoque
+          [percentual]="produto.percentualEstoque"
+          [situacao]="produto.situacao"
+          [quantidade]="produto.estoque"
+        />
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="situacao">
+      <th mat-header-cell *matHeaderCellDef i18n>Situação</th>
+      <td mat-cell *matCellDef="let produto">
+        @let situacao = rotuloSituacao(produto.situacao);
+        <app-etiqueta [tom]="situacao.tom" [texto]="situacao.rotulo" />
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="preco">
+      <th mat-header-cell *matHeaderCellDef class="num" i18n>Preço</th>
+      <td mat-cell *matCellDef="let produto" class="num">{{ produto.preco | currency: 'BRL' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <th mat-header-cell *matHeaderCellDef aria-label="Ações" i18n-aria-label></th>
+      <td mat-cell *matCellDef="let produto">
+        <div class="acoes">
+          <button
+            mat-stroked-button
+            type="button"
+            [attr.aria-label]="rotuloEditar(produto)"
+            (click)="editar.emit(produto)"
+            i18n
+          >
+            Editar
+          </button>
+          <button
+            mat-flat-button
+            type="button"
+            [disabled]="!produto.podeRepor"
+            [attr.aria-label]="rotuloRepor(produto)"
+            (click)="repor.emit(produto)"
+            i18n
+          >
+            Repor
+          </button>
+        </div>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+    <tr mat-row *matRowDef="let produto; columns: colunas"></tr>
+  </table>
+</div>

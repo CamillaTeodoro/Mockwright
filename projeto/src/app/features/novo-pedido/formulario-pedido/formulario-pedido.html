@@ -1,0 +1,170 @@
+<form
+  class="formulario"
+  novalidate
+  aria-label="Dados do pedido"
+  i18n-aria-label
+  [formGroup]="formulario()"
+>
+  <div class="campo">
+    <label [id]="prefixo + '-rotulo-cliente'" [for]="prefixo + '-cliente'">
+      <ng-container i18n>Cliente</ng-container>&ngsp;
+      <span class="obrigatorio" aria-hidden="true">*</span>
+    </label>
+    <mat-form-field
+      class="campo-selecao"
+      [class.sem-valor]="!formulario().controls.clienteId.value"
+    >
+      <mat-select
+        #cliente
+        formControlName="clienteId"
+        [id]="prefixo + '-cliente'"
+        [aria-labelledby]="prefixo + '-rotulo-cliente'"
+        placeholder="Selecione um cliente"
+        i18n-placeholder
+      >
+        @for (opcao of clientes(); track opcao.id) {
+          <mat-option [value]="opcao.id">{{ opcao.nome }}</mat-option>
+        } @empty {
+          <mat-option disabled i18n>Nenhum cliente disponível</mat-option>
+        }
+      </mat-select>
+      <mat-error i18n>Selecione um cliente.</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="campo">
+    <label [for]="prefixo + '-email'">
+      <ng-container i18n>E-mail para nota fiscal</ng-container>&ngsp;
+      <span class="obrigatorio" aria-hidden="true">*</span>
+    </label>
+    <mat-form-field>
+      <input #email matInput type="email" formControlName="email" [id]="prefixo + '-email'" />
+      <mat-error>
+        @if (formulario().controls.email.hasError('required')) {
+          <ng-container i18n>Informe o e-mail.</ng-container>
+        } @else {
+          <ng-container i18n>Informe um e-mail válido.</ng-container>
+        }
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="campo">
+    <label [for]="prefixo + '-data'" i18n>Data de entrega</label>
+    <mat-form-field>
+      <input
+        #data
+        matInput
+        formControlName="dataEntrega"
+        [id]="prefixo + '-data'"
+        [matDatepicker]="calendario"
+        [min]="dataMinima()"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="calendario">
+        <mat-icon matDatepickerToggleIcon aria-hidden="true">calendar_today</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #calendario />
+      <mat-error>
+        @if (formulario().controls.dataEntrega.hasError('matDatepickerParse')) {
+          <ng-container i18n>Informe uma data válida.</ng-container>
+        } @else {
+          <ng-container i18n>A data de entrega não pode ser anterior a hoje.</ng-container>
+        }
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="campo">
+    <label [for]="prefixo + '-desconto'" i18n>Desconto (%)</label>
+    <mat-form-field>
+      <input
+        #desconto
+        matInput
+        type="number"
+        min="0"
+        max="30"
+        step="1"
+        formControlName="desconto"
+        [id]="prefixo + '-desconto'"
+      />
+      <mat-hint i18n>Máximo de 30% sem aprovação da gerência.</mat-hint>
+      <mat-error>
+        @if (formulario().controls.desconto.hasError('inteiro')) {
+          <ng-container i18n>Informe um número inteiro de 0 a 30.</ng-container>
+        } @else {
+          <ng-container i18n>Máximo de 30% sem aprovação da gerência.</ng-container>
+        }
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="campo">
+    <span class="rotulo" [id]="prefixo + '-pagamento'" i18n>Forma de pagamento</span>
+    <mat-radio-group
+      class="opcoes"
+      formControlName="pagamento"
+      [attr.aria-labelledby]="prefixo + '-pagamento'"
+    >
+      <mat-radio-button value="pix" i18n>Pix</mat-radio-button>
+      <mat-radio-button value="boleto" i18n>Boleto</mat-radio-button>
+      <mat-radio-button value="cartao" i18n>Cartão de crédito</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <div class="campo">
+    <span class="rotulo" [id]="prefixo + '-opcoes'" i18n>Opções</span>
+    <div class="opcoes" role="group" [attr.aria-labelledby]="prefixo + '-opcoes'">
+      <mat-checkbox formControlName="enviarConfirmacao" i18n>
+        Enviar confirmação por e-mail
+      </mat-checkbox>
+      <mat-checkbox formControlName="entregaAgendada" i18n>Entrega agendada</mat-checkbox>
+    </div>
+  </div>
+
+  <div class="urgente inteiro">
+    <mat-slide-toggle
+      formControlName="urgente"
+      [id]="prefixo + '-urgente'"
+      [aria-labelledby]="prefixo + '-rotulo-urgente'"
+      [aria-describedby]="prefixo + '-ajuda-urgente'"
+    />
+    <div>
+      <label
+        class="titulo"
+        [id]="prefixo + '-rotulo-urgente'"
+        [for]="prefixo + '-urgente-button'"
+        i18n
+      >
+        Pedido urgente
+      </label>
+      <p class="ajuda" [id]="prefixo + '-ajuda-urgente'" i18n>
+        Passa à frente na fila de separação.
+      </p>
+    </div>
+  </div>
+
+  <div class="campo inteiro">
+    <label [for]="prefixo + '-observacoes'" i18n>Observações</label>
+    <mat-form-field>
+      <textarea
+        matInput
+        rows="3"
+        formControlName="observacoes"
+        placeholder="Instruções para a entrega"
+        i18n-placeholder
+        [id]="prefixo + '-observacoes'"
+      ></textarea>
+    </mat-form-field>
+  </div>
+
+  <div class="campo inteiro">
+    <span class="rotulo" i18n>Anexos</span>
+    <app-area-envio
+      rotuloAcessivel="Anexos"
+      i18n-rotuloAcessivel
+      [arquivo]="formulario().controls.anexo.value"
+      [desabilitado]="formulario().disabled"
+      (arquivoChange)="definirAnexo($event)"
+    />
+  </div>
+</form>

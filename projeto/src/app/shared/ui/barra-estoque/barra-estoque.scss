@@ -1,0 +1,39 @@
+@use '@angular/material' as mat;
+
+// Trilho, altura e raio vêm do tema global; aqui só a cor do preenchimento.
+:host {
+  @include mat.progress-bar-overrides(
+    (
+      active-indicator-color: var(--cor-sucesso),
+    )
+  );
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-8);
+  white-space: nowrap;
+}
+
+:host(.estoque-baixo) {
+  @include mat.progress-bar-overrides(
+    (
+      active-indicator-color: var(--cor-destaque),
+    )
+  );
+}
+
+:host(.em-falta) {
+  @include mat.progress-bar-overrides(
+    (
+      active-indicator-color: transparent,
+    )
+  );
+}
+
+// No Material o preenchimento não é filho do trilho: o raio precisa recortar a barra inteira.
+mat-progress-bar {
+  flex: none;
+  width: 90px;
+  overflow: hidden;
+  border-radius: var(--raio-pilula);
+}

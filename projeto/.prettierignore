@@ -1,0 +1,6 @@
+coverage
+dist
+.angular
+node_modules
+package-lock.json
+.vitest

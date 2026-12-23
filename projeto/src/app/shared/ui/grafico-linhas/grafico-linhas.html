@@ -1,0 +1,47 @@
+@if (vazio()) {
+  <app-mensagem-estado tipo="vazio" mensagem="Sem dados para o período" i18n-mensagem />
+} @else {
+  <div class="legenda">
+    <span class="item"
+      ><span class="quadrado atual" aria-hidden="true"></span>{{ serieAtual().nome }}</span
+    >
+    <span class="item"
+      ><span class="quadrado anterior" aria-hidden="true"></span>{{ serieAnterior().nome }}</span
+    >
+  </div>
+
+  <div
+    echarts
+    class="grafico"
+    role="img"
+    [attr.aria-label]="descricao()"
+    [options]="opcoes()"
+    [initOpts]="initOpts"
+  ></div>
+
+  <div class="cdk-visually-hidden">
+    <table>
+      <caption>
+        {{
+          descricao()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" i18n>Mês</th>
+          <th scope="col">{{ serieAtual().nome }}</th>
+          <th scope="col">{{ serieAnterior().nome }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (categoria of categorias(); track $index) {
+          <tr>
+            <th scope="row">{{ categoria }}</th>
+            <td>{{ serieAtual().valores[$index] | currency: 'BRL' : 'symbol' : '1.0-0' }}</td>
+            <td>{{ serieAnterior().valores[$index] | currency: 'BRL' : 'symbol' : '1.0-0' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

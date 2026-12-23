@@ -1,0 +1,21 @@
+:host {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+mat-chip {
+  display: inline-flex;
+  // O mat-chip-set recua o conteúdo em 8px, contando com a margem que o chip básico não tem.
+  margin-left: var(--espaco-8);
+  padding: var(--espaco-2) var(--espaco-9);
+  border-radius: var(--raio-pilula);
+  font-size: var(--fonte-tamanho-12);
+  font-weight: var(--fonte-peso-medio);
+}
+
+@each $tom in sucesso, alerta, erro, info {
+  mat-chip[data-tom='#{$tom}'] {
+    color: var(--cor-#{$tom}-texto);
+    background-color: var(--cor-#{$tom}-fundo);
+  }
+}

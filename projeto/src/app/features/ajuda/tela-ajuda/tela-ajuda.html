@@ -1,0 +1,62 @@
+<app-cabecalho-pagina
+  i18n-titulo
+  titulo="Ajuda e treinamento"
+  i18n-subtitulo
+  subtitulo="Vídeos e novidades da plataforma"
+/>
+
+<app-faixa-destaque
+  i18n-titulo
+  titulo="Novo: inventário por leitura de código de barras"
+  i18n-descricao
+  descricao="Conte o estoque pelo celular e sincronize em tempo real."
+  i18n-rotuloAcao
+  rotuloAcao="Conhecer"
+  (acao)="conhecer()"
+/>
+
+<div class="grade">
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <h2 mat-card-title i18n>Como separar um pedido</h2>
+    </mat-card-header>
+    <mat-card-content>
+      <app-player-video
+        [urlVideo]="null"
+        urlCapa="assets/ajuda/capa-separar-pedido.svg"
+        i18n-descricaoCapa
+        descricaoCapa="Capa do vídeo: prateleiras de um depósito"
+        duracao="4:32"
+      />
+      <p class="texto-video" i18n>
+        Passo a passo da separação, da impressão da lista até a conferência final.
+      </p>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <h2 mat-card-title i18n>Atividade recente</h2>
+    </mat-card-header>
+    <mat-card-content [attr.aria-busy]="estado() === 'carregando'">
+      @switch (estado()) {
+        @case ('carregando') {
+          <app-skeleton [quantidade]="4" />
+        }
+        @case ('erro') {
+          <app-mensagem-estado
+            tipo="erro"
+            i18n-mensagem
+            mensagem="Não foi possível carregar."
+            i18n-rotuloAcao
+            rotuloAcao="Tentar de novo"
+            (acao)="carregar()"
+          />
+        }
+        @case ('pronto') {
+          <app-lista-atividades [atividades]="atividades()" />
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

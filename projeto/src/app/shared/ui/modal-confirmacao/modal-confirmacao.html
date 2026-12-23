@@ -1,0 +1,15 @@
+<mat-dialog-content class="corpo">
+  <span class="circulo">
+    <mat-icon aria-hidden="true">warning</mat-icon>
+  </span>
+  <div class="textos">
+    <h2 class="titulo" [id]="idTitulo">{{ dados.titulo }}</h2>
+    <p [id]="idMensagem">{{ dados.mensagem }}</p>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions class="rodape">
+  <button mat-stroked-button type="button" [mat-dialog-close]="false">{{ rotuloVoltar }}</button>
+  <button mat-flat-button type="button" class="botao-perigo" [mat-dialog-close]="true">
+    {{ dados.rotuloConfirmar }}
+  </button>
+</mat-dialog-actions>

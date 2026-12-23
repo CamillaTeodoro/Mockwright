@@ -1,0 +1,61 @@
+@use '@angular/material' as mat;
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-16);
+  padding: var(--espaco-12) var(--espaco-28);
+  border-bottom: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+}
+
+mat-toolbar {
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: transparent,
+      container-text-color: var(--cor-texto),
+      standard-height: auto,
+      mobile-height: auto,
+    )
+  );
+
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+form {
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-form-field mat-icon {
+  width: 15px;
+  height: 15px;
+  margin: 0 var(--espaco-4) 0 var(--espaco-12);
+  padding: 0;
+  font-size: 15px;
+}
+
+.acoes {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--espaco-12);
+}
+
+@media (max-width: bp.$bp-celular) {
+  header {
+    padding: var(--espaco-10) var(--espaco-16);
+  }
+}

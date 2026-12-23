@@ -1,0 +1,11 @@
+<mat-toolbar>
+  @if (trilha().length) {
+    <nav i18n-aria-label aria-label="Trilha">{{ textoTrilha() }}</nav>
+  }
+  <h1>{{ titulo() }}</h1>
+  @if (subtitulo(); as texto) {
+    <p>{{ texto }}</p>
+  }
+</mat-toolbar>
+<!-- Fora da barra: dentro dela o Material recolore os botões projetados. -->
+<div class="acoes"><ng-content select="[acoes]" /></div>

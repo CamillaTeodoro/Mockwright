@@ -1,0 +1,17 @@
+@if (atividades().length) {
+  <mat-list role="list">
+    @for (atividade of atividades(); track atividade.id) {
+      <mat-list-item role="listitem">
+        <div class="atividade">
+          <span class="ponto" [attr.data-tom]="atividade.tom" aria-hidden="true"></span>
+          <div class="texto">
+            <b class="titulo">{{ atividade.titulo }}</b>
+            <span class="detalhe">{{ atividade.detalhe }}</span>
+          </div>
+        </div>
+      </mat-list-item>
+    }
+  </mat-list>
+} @else {
+  <app-mensagem-estado tipo="vazio" mensagem="Nenhuma atividade recente" i18n-mensagem />
+}

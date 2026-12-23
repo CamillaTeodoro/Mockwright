@@ -1,0 +1,65 @@
+@use '@angular/material' as mat;
+@use 'breakpoints' as bp;
+
+:host {
+  --cor-foco: var(--cor-foco-sobre-escuro);
+
+  display: block;
+}
+
+mat-card {
+  @include mat.card-overrides(
+    (
+      outlined-container-color: var(--cor-primaria),
+      outlined-container-shape: var(--raio),
+      outlined-outline-width: 0,
+    )
+  );
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espaco-18);
+  padding: var(--espaco-18) var(--espaco-20);
+  color: var(--cor-texto-sobre-primaria);
+  box-shadow: none;
+}
+
+.circulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--raio-pilula);
+  background-color: var(--cor-primaria-escura);
+  color: var(--cor-destaque);
+}
+
+mat-icon {
+  width: 28px;
+  height: 28px;
+  font-size: 28px;
+  line-height: 28px;
+}
+
+.textos {
+  overflow-wrap: anywhere;
+}
+
+.titulo {
+  font-size: var(--fonte-tamanho-16);
+  font-weight: var(--fonte-peso-forte);
+}
+
+.descricao {
+  margin-top: var(--espaco-2);
+  color: var(--cor-faixa-texto-suave);
+}
+
+@media (max-width: bp.$bp-celular) {
+  button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

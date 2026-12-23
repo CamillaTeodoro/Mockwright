@@ -1,0 +1,12 @@
+<mat-card appearance="outlined">
+  <span class="circulo">
+    <mat-icon aria-hidden="true">{{ icone() }}</mat-icon>
+  </span>
+  <div class="textos">
+    <p class="titulo">{{ titulo() }}</p>
+    <p class="descricao">{{ descricao() }}</p>
+  </div>
+  <button mat-flat-button type="button" class="botao-destaque" (click)="acao.emit()">
+    {{ rotuloAcao() }}
+  </button>
+</mat-card>

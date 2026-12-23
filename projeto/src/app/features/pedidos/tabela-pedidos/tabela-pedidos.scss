@@ -1,0 +1,39 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+
+  // A área padrão da caixa (40px) aumentaria a altura do cabeçalho e da linha;
+  // o alvo de toque do Material (48px) continua o mesmo.
+  @include mat.checkbox-overrides(
+    (
+      state-layer-size: 20px,
+    )
+  );
+
+  // O foco do cabeçalho ordenável é só o contorno global, sem o sublinhado do Material.
+  --mat-focus-indicator-fallback-border-style: none;
+}
+
+// Sem o alinhamento pela linha de base, que somaria altura à célula.
+mat-checkbox,
+button[mat-icon-button] {
+  vertical-align: middle;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+.cliente {
+  display: block;
+  max-width: 260px;
+}
+
+.cancelar:disabled {
+  opacity: 0.45;
+}
+
+mat-paginator {
+  border-top: 1px solid var(--cor-borda);
+}

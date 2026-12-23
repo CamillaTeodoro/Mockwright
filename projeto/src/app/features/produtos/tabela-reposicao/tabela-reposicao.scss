@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  // Dentro de grade ou flex, quem rola é o contêiner da tabela, sem alargar a tela.
+  min-width: 0;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+// Cada célula em uma linha: em tela estreita a tabela rola em vez de quebrar os valores.
+td[mat-cell] {
+  white-space: nowrap;
+}
+
+.fornecedor {
+  display: block;
+  max-width: 220px;
+}

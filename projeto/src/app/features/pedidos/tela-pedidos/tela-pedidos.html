@@ -1,0 +1,36 @@
+<app-cabecalho-pagina [titulo]="titulo" [subtitulo]="subtitulo()" [trilha]="trilha">
+  <button acoes mat-stroked-button type="button" (click)="emBreve()" i18n>Importar planilha</button>
+  <a acoes mat-flat-button routerLink="/pedidos/novo" i18n>+ Novo pedido</a>
+</app-cabecalho-pagina>
+
+<mat-card appearance="outlined">
+  <app-barra-filtros-pedidos
+    [filtros]="consulta().filtros"
+    [colunasVisiveis]="colunasVisiveis()"
+    (filtrosAlterados)="filtrar($event)"
+    (colunasAlteradas)="colunasVisiveis.set($event)"
+  />
+  <app-barra-selecao
+    [quantidade]="selecionados().length"
+    (imprimirEtiquetas)="emBreve()"
+    (marcarEnviado)="emBreve()"
+    (cancelarPedidos)="cancelar(selecionados())"
+  />
+  <app-tabela-pedidos
+    [pedidos]="pedidos()"
+    [total]="total()"
+    [pagina]="consulta().pagina"
+    [tamanho]="consulta().tamanho"
+    [ordenacao]="consulta().ordenacao"
+    [estado]="estado()"
+    [colunasVisiveis]="colunasVisiveis()"
+    [filtrosAtivos]="filtrosAtivos()"
+    [selecionados]="selecionados()"
+    (selecionadosChange)="selecionados.set($event)"
+    (ordenacaoAlterada)="ordenar($event)"
+    (paginaAlterada)="paginar($event)"
+    (acaoLinha)="agirNaLinha($event)"
+    (tentarNovamente)="tentarNovamente()"
+    (limparFiltros)="limparFiltros()"
+  />
+</mat-card>

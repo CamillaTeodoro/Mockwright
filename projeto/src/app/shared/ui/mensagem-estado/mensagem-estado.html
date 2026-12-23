@@ -1,0 +1,11 @@
+<div
+  class="estado"
+  [class.erro]="tipo() === 'erro'"
+  [attr.role]="tipo() === 'erro' ? 'alert' : 'status'"
+>
+  <mat-icon aria-hidden="true">{{ tipo() === 'erro' ? 'error' : 'inbox' }}</mat-icon>
+  <p>{{ mensagem() }}</p>
+  @if (rotuloAcao()) {
+    <button mat-stroked-button type="button" (click)="acao.emit()">{{ rotuloAcao() }}</button>
+  }
+</div>

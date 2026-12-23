@@ -1,0 +1,7 @@
+@if (url() && !falhou()) {
+  <img loading="lazy" [src]="url()" [alt]="descricao()" (error)="falhou.set(true)" />
+} @else {
+  <div role="img" [attr.aria-label]="descricao()">
+    <mat-icon aria-hidden="true">inventory_2</mat-icon>
+  </div>
+}

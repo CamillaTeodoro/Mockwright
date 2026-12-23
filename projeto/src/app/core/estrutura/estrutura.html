@@ -1,0 +1,43 @@
+<a class="pular" href="#conteudo" (click)="pular($event)" i18n>Pular para o conteúdo</a>
+
+@if (celular()) {
+  <ng-container [ngTemplateOutlet]="menu" />
+  <ng-container [ngTemplateOutlet]="corpo" />
+} @else {
+  <mat-sidenav-container>
+    <mat-sidenav mode="side" opened disableClose [autoFocus]="false">
+      <ng-container [ngTemplateOutlet]="menu" />
+    </mat-sidenav>
+    <mat-sidenav-content #rolagem>
+      <ng-container [ngTemplateOutlet]="corpo" />
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+}
+
+<ng-template #menu>
+  <app-menu-lateral
+    nomeMarca="Lume Estoque"
+    i18n-nomeMarca
+    tituloGrupo="Operação"
+    i18n-tituloGrupo
+    rodape="Unidade Contagem · v2.4"
+    i18n-rodape
+    [itens]="itens()"
+  />
+</ng-template>
+
+<ng-template #corpo>
+  @if (usuario(); as logado) {
+    <app-barra-superior
+      [usuario]="logado"
+      [tema]="tema()"
+      (buscar)="buscar($event)"
+      (notificacoes)="notificar()"
+      (alternarTema)="alternarTema()"
+      (sair)="sair()"
+    />
+  }
+  <main #principal id="conteudo" tabindex="-1">
+    <router-outlet />
+  </main>
+</ng-template>

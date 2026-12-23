@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lume Estoque — mockup</title>
+<style>
+  :root {
+    --cor-primaria: #0F5C5C;
+    --cor-primaria-escura: #0A4242;
+    --cor-primaria-clara: #DCEDEA;
+    --cor-destaque: #E8A33D;
+    --cor-fundo: #F5F3EE;
+    --cor-superficie: #FFFFFF;
+    --cor-borda: #E2DED5;
+    --cor-texto: #1E2A2A;
+    --cor-texto-suave: #6B7878;
+    --cor-sucesso: #2E8B57;
+    --cor-sucesso-fundo: #E3F3EA;
+    --cor-alerta: #B87503;
+    --cor-alerta-fundo: #FBF0D9;
+    --cor-erro: #C4432B;
+    --cor-erro-fundo: #FBE6E1;
+    --cor-info: #2F6FB0;
+    --cor-info-fundo: #E3EEF9;
+    --raio: 10px;
+    --raio-pequeno: 6px;
+    --sombra: 0 1px 2px rgba(30, 42, 42, .06), 0 4px 12px rgba(30, 42, 42, .05);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 14px; color: var(--cor-texto); background: var(--cor-fundo); }
+  h1, h2, h3, p { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--cor-primaria); }
+
+  /* Estrutura */
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  .lateral { background: var(--cor-primaria-escura); color: #fff; padding: 20px 14px; display: flex; flex-direction: column; gap: 24px; }
+  .marca { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+  .marca svg { flex: none; }
+  .menu { display: flex; flex-direction: column; gap: 2px; }
+  .menu-titulo { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: .55; padding: 0 10px 6px; }
+  .menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: var(--raio-pequeno); background: transparent; color: rgba(255,255,255,.78); text-align: left; cursor: pointer; }
+  .menu button:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .menu button.ativo { background: var(--cor-primaria); color: #fff; font-weight: 600; }
+  .menu .contador { margin-left: auto; background: var(--cor-destaque); color: var(--cor-texto); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; }
+  .lateral-rodape { margin-top: auto; padding: 12px 10px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; opacity: .7; }
+
+  .principal { display: flex; flex-direction: column; min-width: 0; }
+  .topo { display: flex; align-items: center; gap: 16px; padding: 12px 28px; background: var(--cor-superficie); border-bottom: 1px solid var(--cor-borda); }
+  .busca { flex: 1; max-width: 420px; position: relative; }
+  .busca input { width: 100%; padding: 8px 12px 8px 34px; border: 1px solid var(--cor-borda); border-radius: 99px; background: var(--cor-fundo); }
+  .busca svg { position: absolute; left: 11px; top: 9px; }
+  .topo-acoes { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--cor-destaque); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .usuario { line-height: 1.25; }
+  .usuario small { color: var(--cor-texto-suave); }
+
+  .conteudo { padding: 24px 28px 40px; }
+  .pagina { display: none; }
+  .pagina.ativa { display: block; }
+  .cabecalho { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  .cabecalho h1 { font-size: 22px; font-weight: 700; }
+  .cabecalho p { color: var(--cor-texto-suave); margin-top: 2px; }
+  .cabecalho .acoes { margin-left: auto; display: flex; gap: 8px; }
+  .trilha { font-size: 12px; color: var(--cor-texto-suave); margin-bottom: 6px; }
+
+  /* Botões */
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--raio-pequeno); border: 1px solid transparent; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .btn-primario { background: var(--cor-primaria); color: #fff; }
+  .btn-primario:hover { background: var(--cor-primaria-escura); }
+  .btn-secundario { background: var(--cor-superficie); border-color: var(--cor-borda); }
+  .btn-secundario:hover { border-color: var(--cor-primaria); color: var(--cor-primaria); }
+  .btn-texto { background: transparent; color: var(--cor-primaria); padding-inline: 8px; }
+  .btn-perigo { background: var(--cor-erro); color: #fff; }
+  .btn-destaque { background: var(--cor-destaque); color: var(--cor-texto); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-icone { width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: var(--raio-pequeno); border: 1px solid transparent; background: transparent; cursor: pointer; }
+  .btn-icone:hover { background: var(--cor-fundo); border-color: var(--cor-borda); }
+
+  /* Cartões */
+  .cartao { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); box-shadow: var(--sombra); }
+  .cartao-topo { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--cor-borda); }
+  .cartao-topo h2 { font-size: 15px; font-weight: 700; }
+  .cartao-topo .acoes { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .cartao-corpo { padding: 18px; }
+  .grade-indicadores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+  .indicador { padding: 16px 18px; }
+  .indicador .rotulo { color: var(--cor-texto-suave); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+  .indicador .icone { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--cor-primaria-clara); }
+  .indicador .valor { font-size: 26px; font-weight: 700; margin: 10px 0 4px; letter-spacing: -.5px; }
+  .variacao { font-size: 12px; font-weight: 600; }
+  .variacao.sobe { color: var(--cor-sucesso); }
+  .variacao.desce { color: var(--cor-erro); }
+  .variacao span { color: var(--cor-texto-suave); font-weight: 400; }
+  .grade-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grade-2-igual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+  /* Gráficos */
+  .legenda { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--cor-texto-suave); }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .rosca { display: flex; align-items: center; gap: 20px; }
+  .rosca ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; }
+  .rosca li { display: flex; align-items: center; gap: 8px; }
+  .rosca li b { margin-left: auto; }
+  .rosca li i { width: 10px; height: 10px; border-radius: 3px; }
+  .abas { display: inline-flex; background: var(--cor-fundo); border-radius: var(--raio-pequeno); padding: 3px; }
+  .abas button { border: 0; background: transparent; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; color: var(--cor-texto-suave); }
+  .abas button.ativo { background: var(--cor-superficie); color: var(--cor-texto); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+  /* Tabelas */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12px; font-weight: 600; color: var(--cor-texto-suave); padding: 10px 18px; background: #FAF9F5; border-bottom: 1px solid var(--cor-borda); white-space: nowrap; }
+  th.ordenavel { cursor: pointer; }
+  th.ordenavel::after { content: " ↕"; opacity: .4; }
+  th.ordenado::after { content: " ↓"; opacity: 1; color: var(--cor-primaria); }
+  td { padding: 12px 18px; border-bottom: 1px solid var(--cor-borda); vertical-align: middle; }
+  tbody tr:hover { background: #FAF9F5; }
+  tbody tr.selecionada { background: var(--cor-primaria-clara); }
+  tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .celula-produto { display: flex; align-items: center; gap: 10px; }
+  .miniatura { width: 36px; height: 36px; border-radius: 8px; flex: none; }
+  .celula-produto small { display: block; color: var(--cor-texto-suave); }
+  .etiqueta { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+  .etiqueta.sucesso { color: var(--cor-sucesso); background: var(--cor-sucesso-fundo); }
+  .etiqueta.alerta { color: var(--cor-alerta); background: var(--cor-alerta-fundo); }
+  .etiqueta.erro { color: var(--cor-erro); background: var(--cor-erro-fundo); }
+  .etiqueta.info { color: var(--cor-info); background: var(--cor-info-fundo); }
+  .barra-filtros { display: flex; gap: 10px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--cor-borda); flex-wrap: wrap; }
+  .barra-filtros input, .barra-filtros select { padding: 7px 10px; border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-superficie); }
+  .barra-selecao { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: var(--cor-primaria-clara); border-bottom: 1px solid var(--cor-borda); font-weight: 600; }
+  .paginacao { display: flex; align-items: center; gap: 6px; padding: 12px 18px; border-top: 1px solid var(--cor-borda); color: var(--cor-texto-suave); }
+  .paginacao .paginas { margin-left: auto; display: flex; gap: 4px; }
+  .paginacao button { min-width: 30px; height: 30px; border: 1px solid var(--cor-borda); background: var(--cor-superficie); border-radius: var(--raio-pequeno); cursor: pointer; }
+  .paginacao button.ativo { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; font-weight: 600; }
+  .barra-estoque { width: 90px; height: 6px; background: var(--cor-borda); border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .barra-estoque i { display: block; height: 100%; border-radius: 99px; }
+
+  /* Produtos */
+  .grade-produtos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .produto { overflow: hidden; display: flex; flex-direction: column; }
+  .produto-imagem { position: relative; aspect-ratio: 4 / 3; }
+  .produto-imagem svg { width: 100%; height: 100%; display: block; }
+  .produto-imagem .etiqueta { position: absolute; top: 10px; left: 10px; }
+  .produto-corpo { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .produto-corpo h3 { font-size: 14px; font-weight: 700; }
+  .produto-corpo small { color: var(--cor-texto-suave); }
+  .produto-preco { font-size: 18px; font-weight: 700; margin-top: 4px; }
+  .produto-rodape { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--cor-borda); }
+  .produto-rodape .btn { flex: 1; justify-content: center; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .chip { padding: 6px 12px; border-radius: 99px; border: 1px solid var(--cor-borda); background: var(--cor-superficie); cursor: pointer; }
+  .chip.ativo { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; font-weight: 600; }
+
+  /* Formulário */
+  .formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .campo { display: flex; flex-direction: column; gap: 6px; }
+  .campo.inteiro { grid-column: 1 / -1; }
+  .campo label, .campo .rotulo { font-weight: 600; font-size: 13px; }
+  .campo .obrigatorio { color: var(--cor-erro); }
+  .campo input[type="text"], .campo input[type="number"], .campo input[type="date"], .campo input[type="email"], .campo select, .campo textarea { padding: 9px 12px; border: 1px solid var(--cor-borda); border-radius: var(--raio-pequeno); background: var(--cor-superficie); width: 100%; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: 2px solid var(--cor-primaria-clara); border-color: var(--cor-primaria); }
+  .campo.com-erro input { border-color: var(--cor-erro); }
+  .campo .ajuda { font-size: 12px; color: var(--cor-texto-suave); }
+  .campo .mensagem-erro { font-size: 12px; color: var(--cor-erro); }
+  .opcoes { display: flex; gap: 18px; flex-wrap: wrap; padding-top: 4px; }
+  .opcoes label { font-weight: 400; display: flex; align-items: center; gap: 6px; }
+  .interruptor { position: relative; width: 38px; height: 22px; flex: none; }
+  .interruptor input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; cursor: pointer; }
+  .interruptor span { position: absolute; inset: 0; background: var(--cor-borda); border-radius: 99px; pointer-events: none; }
+  .interruptor span::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform .15s; }
+  .interruptor input:checked + span { background: var(--cor-primaria); }
+  .interruptor input:checked + span::after { transform: translateX(16px); }
+  .area-envio { border: 2px dashed var(--cor-borda); border-radius: var(--raio); padding: 22px; text-align: center; color: var(--cor-texto-suave); background: #FAF9F5; }
+  .rodape-formulario { display: flex; gap: 8px; justify-content: flex-end; padding: 14px 18px; border-top: 1px solid var(--cor-borda); }
+  .aviso { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--raio-pequeno); background: var(--cor-info-fundo); color: var(--cor-info); margin-bottom: 16px; }
+
+  /* Mídia e ajuda */
+  .video { position: relative; border-radius: var(--raio); overflow: hidden; aspect-ratio: 16 / 9; background: var(--cor-primaria-escura); }
+  .video svg { width: 100%; height: 100%; display: block; }
+  .video .tocar { position: absolute; inset: 0; margin: auto; width: 60px; height: 60px; border-radius: 50%; border: 0; background: var(--cor-destaque); cursor: pointer; display: grid; place-items: center; }
+  .video .duracao { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 2px 6px; border-radius: 4px; }
+  .lista-atividades { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .lista-atividades li { display: flex; gap: 12px; }
+  .lista-atividades .ponto { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex: none; }
+  .lista-atividades small { color: var(--cor-texto-suave); display: block; }
+  .faixa { display: flex; align-items: center; gap: 18px; padding: 18px 20px; background: var(--cor-primaria); color: #fff; border-radius: var(--raio); margin-bottom: 16px; }
+  .faixa svg { flex: none; }
+  .faixa p { opacity: .85; margin-top: 2px; }
+  .faixa .btn { margin-left: auto; }
+
+  /* Modal e aviso flutuante */
+  .fundo-modal { position: fixed; inset: 0; background: rgba(30, 42, 42, .45); display: none; place-items: center; z-index: 10; }
+  .fundo-modal.aberto { display: grid; }
+  .modal { width: min(440px, 92vw); background: var(--cor-superficie); border-radius: var(--raio); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .modal-corpo { padding: 22px; display: flex; gap: 14px; }
+  .modal-icone { width: 40px; height: 40px; border-radius: 50%; background: var(--cor-erro-fundo); display: grid; place-items: center; flex: none; }
+  .modal h2 { font-size: 16px; margin-bottom: 6px; }
+  .modal p { color: var(--cor-texto-suave); }
+  .modal-rodape { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--cor-borda); }
+  .aviso-flutuante { position: fixed; right: 24px; bottom: 24px; background: var(--cor-texto); color: #fff; padding: 12px 16px; border-radius: var(--raio-pequeno); display: none; align-items: center; gap: 10px; z-index: 11; }
+  .aviso-flutuante.visivel { display: flex; }
+
+  @media (max-width: 1100px) {
+    .grade-indicadores { grid-template-columns: repeat(2, 1fr); }
+    .grade-produtos { grid-template-columns: repeat(2, 1fr); }
+    .grade-2, .grade-2-igual { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; }
+    .lateral { flex-direction: row; align-items: center; overflow-x: auto; padding: 10px; }
+    .menu { flex-direction: row; }
+    .menu-titulo, .lateral-rodape, .usuario { display: none; }
+    .formulario { grid-template-columns: 1fr; }
+    .conteudo { padding: 16px; }
+    .cartao { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="lateral">
+    <div class="marca">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#E8A33D"/><path d="M8 19V9h3v7.5h6V19z" fill="#0A4242"/><circle cx="19" cy="10.5" r="2" fill="#0A4242"/></svg>
+      Lume Estoque
+    </div>
+    <nav class="menu" aria-label="Principal">
+      <div class="menu-titulo">Operação</div>
+      <button class="ativo" data-pagina="painel">Painel</button>
+      <button data-pagina="pedidos">Pedidos <span class="contador">12</span></button>
+      <button data-pagina="produtos">Produtos</button>
+      <button data-pagina="novo-pedido">Novo pedido</button>
+      <button data-pagina="ajuda">Ajuda e treinamento</button>
+    </nav>
+    <div class="lateral-rodape">Unidade Contagem · v2.4</div>
+  </aside>
+
+  <div class="principal">
+    <header class="topo">
+      <div class="busca">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#6B7878" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+        <input type="search" placeholder="Buscar pedido, produto ou cliente" aria-label="Buscar">
+      </div>
+      <div class="topo-acoes">
+        <button class="btn-icone" aria-label="Notificações">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1E2A2A" stroke-width="1.5"><path d="M4.5 13V8a4.5 4.5 0 019 0v5l1.5 1.5H3z"/><path d="M7.5 16h3"/></svg>
+        </button>
+        <div class="avatar">MR</div>
+        <div class="usuario"><b>Marina Rocha</b><br><small>Supervisora de estoque</small></div>
+      </div>
+    </header>
+
+    <main class="conteudo">
+
+      <!-- ============ PAINEL ============ -->
+      <section class="pagina ativa" id="painel">
+        <div class="cabecalho">
+          <div><h1>Painel</h1><p>Resumo da operação em dezembro de 2026</p></div>
+          <div class="acoes">
+            <button class="btn btn-secundario">Exportar relatório</button>
+            <button class="btn btn-primario" data-ir="novo-pedido">+ Novo pedido</button>
+          </div>
+        </div>
+
+        <div class="grade-indicadores">
+          <div class="cartao indicador">
+            <div class="rotulo"><span class="icone"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0F5C5C" stroke-width="1.6"><path d="M2 11V6M7 11V3M12 11V8"/></svg></span>Faturamento do mês</div>
+            <div class="valor">R$ 184.320</div>
+            <div class="variacao sobe">▲ 12,4% <span>em relação a novembro</span></div>
+          </div>
+          <div class="cartao indicador">
+            <div class="rotulo"><span class="icone"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0F5C5C" stroke-width="1.6"><rect x="2" y="3" width="10" height="8" rx="1.5"/><path d="M2 6h10"/></svg></span>Pedidos</div>
+            <div class="valor">1.248</div>
+            <div class="variacao sobe">▲ 6,1% <span>em relação a novembro</span></div>
+          </div>
+          <div class="cartao indicador">
+            <div class="rotulo"><span class="icone"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#0F5C5C" stroke-width="1.6"><path d="M7 1.5l5 2.8v5.4l-5 2.8-5-2.8V4.3z"/></svg></span>Itens em estoque</div>
+            <div class="valor">9.412</div>
+            <div class="variacao desce">▼ 3,8% <span>em relação a novembro</span></div>
+          </div>
+          <div class="cartao indicador">
+            <div class="rotulo"><span class="icone" style="background:#FBE6E1"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C4432B" stroke-width="1.6"><path d="M7 2l5.5 9.5h-11z"/><path d="M7 6v2.5M7 10v.2"/></svg></span>Produtos em falta</div>
+            <div class="valor">17</div>
+            <div class="variacao desce">▲ 5 itens <span>desde a semana passada</span></div>
+          </div>
+        </div>
+
+        <div class="grade-2">
+          <div class="cartao">
+            <div class="cartao-topo">
+              <h2>Faturamento por mês</h2>
+              <div class="acoes">
+                <div class="abas"><button>6 meses</button><button class="ativo">12 meses</button></div>
+              </div>
+            </div>
+            <div class="cartao-corpo">
+              <div class="legenda" style="margin-bottom:10px"><span><i style="background:#0F5C5C"></i>2026</span><span><i style="background:#E8A33D"></i>2025</span></div>
+              <svg viewBox="0 0 640 240" role="img" aria-label="Gráfico de linhas: faturamento mensal de 2026 comparado a 2025">
+                <g stroke="#E2DED5" stroke-width="1"><path d="M40 20h590M40 70h590M40 120h590M40 170h590M40 210h590"/></g>
+                <g font-size="11" fill="#6B7878"><text x="6" y="24">200 mil</text><text x="6" y="74">150 mil</text><text x="6" y="124">100 mil</text><text x="6" y="174">50 mil</text><text x="26" y="214">0</text></g>
+                <path d="M60 150 L110 142 L160 128 L210 134 L260 112 L310 104 L360 96 L410 108 L460 82 L510 70 L560 58 L610 36 L610 210 L60 210 Z" fill="#0F5C5C" opacity=".08"/>
+                <polyline points="60,168 110,160 160,156 210,150 260,144 310,132 360,138 410,126 460,118 510,104 560,96 610,84" fill="none" stroke="#E8A33D" stroke-width="2" stroke-dasharray="5 4"/>
+                <polyline points="60,150 110,142 160,128 210,134 260,112 310,104 360,96 410,108 460,82 510,70 560,58 610,36" fill="none" stroke="#0F5C5C" stroke-width="2.5"/>
+                <circle cx="610" cy="36" r="4.5" fill="#0F5C5C" stroke="#fff" stroke-width="2"/>
+                <g font-size="11" fill="#6B7878" text-anchor="middle"><text x="60" y="230">jan</text><text x="110" y="230">fev</text><text x="160" y="230">mar</text><text x="210" y="230">abr</text><text x="260" y="230">mai</text><text x="310" y="230">jun</text><text x="360" y="230">jul</text><text x="410" y="230">ago</text><text x="460" y="230">set</text><text x="510" y="230">out</text><text x="560" y="230">nov</text><text x="610" y="230">dez</text></g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Pedidos por situação</h2></div>
+            <div class="cartao-corpo">
+              <div class="rosca">
+                <svg width="150" height="150" viewBox="0 0 42 42" role="img" aria-label="Gráfico de rosca: pedidos por situação">
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#E2DED5" stroke-width="5"/>
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#2E8B57" stroke-width="5" stroke-dasharray="58 42" stroke-dashoffset="25"/>
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#2F6FB0" stroke-width="5" stroke-dasharray="22 78" stroke-dashoffset="67"/>
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#E8A33D" stroke-width="5" stroke-dasharray="14 86" stroke-dashoffset="45"/>
+                  <circle cx="21" cy="21" r="15.915" fill="none" stroke="#C4432B" stroke-width="5" stroke-dasharray="6 94" stroke-dashoffset="31"/>
+                  <text x="21" y="20.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1E2A2A">1.248</text>
+                  <text x="21" y="25.5" text-anchor="middle" font-size="3" fill="#6B7878">pedidos</text>
+                </svg>
+                <ul>
+                  <li><i style="background:#2E8B57"></i>Entregue <b>58%</b></li>
+                  <li><i style="background:#2F6FB0"></i>Em transporte <b>22%</b></li>
+                  <li><i style="background:#E8A33D"></i>Em separação <b>14%</b></li>
+                  <li><i style="background:#C4432B"></i>Cancelado <b>6%</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grade-2">
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Últimos pedidos</h2><div class="acoes"><button class="btn btn-texto" data-ir="pedidos">Ver todos</button></div></div>
+            <table>
+              <thead><tr><th>Pedido</th><th>Cliente</th><th>Data</th><th>Situação</th><th class="num">Total</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#">#10482</a></td><td>Mercado Bela Vista</td><td>22/12/2026</td><td><span class="etiqueta alerta">Em separação</span></td><td class="num">R$ 3.214,90</td></tr>
+                <tr><td><a href="#">#10481</a></td><td>Padaria Dois Irmãos</td><td>22/12/2026</td><td><span class="etiqueta info">Em transporte</span></td><td class="num">R$ 842,00</td></tr>
+                <tr><td><a href="#">#10480</a></td><td>Empório Serra Azul</td><td>21/12/2026</td><td><span class="etiqueta sucesso">Entregue</span></td><td class="num">R$ 5.670,35</td></tr>
+                <tr><td><a href="#">#10479</a></td><td>Restaurante Quintal</td><td>21/12/2026</td><td><span class="etiqueta erro">Cancelado</span></td><td class="num">R$ 1.108,60</td></tr>
+                <tr><td><a href="#">#10478</a></td><td>Mercearia do Lago</td><td>20/12/2026</td><td><span class="etiqueta sucesso">Entregue</span></td><td class="num">R$ 2.390,00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Vendas por categoria</h2></div>
+            <div class="cartao-corpo">
+              <svg viewBox="0 0 300 210" role="img" aria-label="Gráfico de barras: vendas por categoria">
+                <g stroke="#E2DED5"><path d="M30 20h260M30 65h260M30 110h260M30 155h260M30 180h260"/></g>
+                <g fill="#0F5C5C"><rect x="45" y="48" width="34" height="132" rx="4"/><rect x="97" y="82" width="34" height="98" rx="4"/><rect x="149" y="104" width="34" height="76" rx="4"/><rect x="253" y="146" width="34" height="34" rx="4"/></g>
+                <rect x="201" y="30" width="34" height="150" rx="4" fill="#E8A33D"/>
+                <g font-size="10.5" fill="#6B7878" text-anchor="middle"><text x="62" y="197">Grãos</text><text x="114" y="197">Laticínios</text><text x="166" y="197">Limpeza</text><text x="218" y="197">Bebidas</text><text x="270" y="197">Outros</text></g>
+                <g font-size="10.5" font-weight="700" fill="#1E2A2A" text-anchor="middle"><text x="62" y="42">42 mil</text><text x="114" y="76">31 mil</text><text x="166" y="98">24 mil</text><text x="218" y="24">48 mil</text><text x="270" y="140">11 mil</text></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PEDIDOS ============ -->
+      <section class="pagina" id="pedidos">
+        <div class="trilha">Operação / Pedidos</div>
+        <div class="cabecalho">
+          <div><h1>Pedidos</h1><p>1.248 pedidos em dezembro</p></div>
+          <div class="acoes">
+            <button class="btn btn-secundario">Importar planilha</button>
+            <button class="btn btn-primario" data-ir="novo-pedido">+ Novo pedido</button>
+          </div>
+        </div>
+
+        <div class="cartao">
+          <div class="barra-filtros">
+            <input type="search" placeholder="Buscar por número ou cliente" aria-label="Buscar pedidos" style="min-width:240px">
+            <select aria-label="Situação"><option>Todas as situações</option><option>Em separação</option><option>Em transporte</option><option>Entregue</option><option>Cancelado</option></select>
+            <select aria-label="Período"><option>Últimos 30 dias</option><option>Últimos 7 dias</option><option>Este ano</option></select>
+            <button class="btn btn-texto">Limpar filtros</button>
+            <span style="margin-left:auto;color:var(--cor-texto-suave)">Colunas</span>
+            <button class="btn-icone" aria-label="Configurar colunas"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1E2A2A" stroke-width="1.5"><path d="M3 3v10M8 3v10M13 3v10"/></svg></button>
+          </div>
+          <div class="barra-selecao">
+            2 pedidos selecionados
+            <button class="btn btn-secundario">Imprimir etiquetas</button>
+            <button class="btn btn-secundario">Marcar como enviado</button>
+            <button class="btn btn-perigo" data-abrir-modal>Cancelar pedidos</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" aria-label="Selecionar todos"></th>
+                <th class="ordenavel">Pedido</th><th class="ordenavel">Cliente</th><th class="ordenavel ordenado">Data</th>
+                <th>Itens</th><th>Pagamento</th><th>Situação</th><th class="num ordenavel">Total</th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selecionada"><td><input type="checkbox" checked aria-label="Selecionar pedido 10482"></td><td><a href="#">#10482</a></td><td>Mercado Bela Vista</td><td>22/12/2026 09:14</td><td>18</td><td>Boleto 28 dias</td><td><span class="etiqueta alerta">Em separação</span></td><td class="num">R$ 3.214,90</td><td><button class="btn-icone" aria-label="Mais ações">⋯</button></td></tr>
+              <tr class="selecionada"><td><input type="checkbox" checked aria-label="Selecionar pedido 10481"></td><td><a href="#">#10481</a></td><td>Padaria Dois Irmãos</td><td>22/12/2026 08:40</td><td>6</td><td>Pix</td><td><span class="etiqueta info">Em transporte</span></td><td class="num">R$ 842,00</td><td><button class="btn-icone" aria-label="Mais ações">⋯</button></td></tr>
+              <tr><td><input type="checkbox" aria-label="Selecionar pedido 10480"></td><td><a href="#">#10480</a></td><td>Empório Serra Azul</td><td>21/12/2026 17:02</td><td>32</td><td>Cartão de crédito</td><td><span class="etiqueta sucesso">Entregue</span></td><td class="num">R$ 5.670,35</td><td><button class="btn-icone" aria-label="Mais ações">⋯</button></td></tr>
+              <tr><td><input type="checkbox" aria-label="Selecionar pedido 10479"></td><td><a href="#">#10479</a></td><td>Restaurante Quintal</td><td>21/12/2026 15:26</td><td>9</td><td>Pix</td><td><span class="etiqueta erro">Cancelado</span></td><td class="num">R$ 1.108,60</td><td><button class="btn-icone" aria-label="Mais ações">⋯</button></td></tr>
+              <tr><td><input type="checkbox" aria-label="Selecionar pedido 10478"></td><td><a href="#">#10478</a></td><td>Mercearia do Lago</td><td>20/12/2026 11:48</td><td>14</td><td>Boleto 14 dias</td><td><span class="etiqueta sucesso">Entregue</span></td><td class="num">R$ 2.390,00</td><td><button class="btn-icone" aria-label="Mais ações">⋯</button></td></tr>
+              <tr><td><input type="checkbox" aria-label="Selecionar pedido 10477"></td><td><a href="#">#10477</a></td><td>Cantina Girassol</td><td>20/12/2026 10:05</td><td>21</td><td>Cartão de crédito</td><td><span class="etiqueta info">Em transporte</span></td><td class="num">R$ 4.027,15</td><td><button class="btn-icone" aria-label="Mais ações">⋯</button></td></tr>
+              <tr><td><input type="checkbox" aria-label="Selecionar pedido 10476"></td><td><a href="#">#10476</a></td><td>Hortifruti Boa Safra</td><td>19/12/2026 16:33</td><td>11</td><td>Pix</td><td><span class="etiqueta sucesso">Entregue</span></td><td class="num">R$ 1.765,40</td><td><button class="btn-icone" aria-label="Mais ações">⋯</button></td></tr>
+            </tbody>
+          </table>
+          <div class="paginacao">
+            Mostrando 1 a 7 de 1.248
+            <select aria-label="Itens por página" style="margin-left:12px;padding:5px 8px;border:1px solid var(--cor-borda);border-radius:6px"><option>7 por página</option><option>25 por página</option><option>50 por página</option></select>
+            <div class="paginas"><button aria-label="Anterior" disabled>‹</button><button class="ativo">1</button><button>2</button><button>3</button><span style="align-self:center">…</span><button>179</button><button aria-label="Próxima">›</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRODUTOS ============ -->
+      <section class="pagina" id="produtos">
+        <div class="trilha">Operação / Produtos</div>
+        <div class="cabecalho">
+          <div><h1>Produtos</h1><p>328 produtos cadastrados</p></div>
+          <div class="acoes">
+            <div class="abas"><button class="ativo">Cartões</button><button>Lista</button></div>
+            <button class="btn btn-primario">+ Cadastrar produto</button>
+          </div>
+        </div>
+
+        <div class="chips">
+          <button class="chip ativo">Todos</button><button class="chip">Grãos</button><button class="chip">Laticínios</button><button class="chip">Bebidas</button><button class="chip">Limpeza</button><button class="chip">Em falta</button>
+        </div>
+
+        <div class="grade-produtos" style="margin-bottom:16px">
+          <article class="cartao produto">
+            <div class="produto-imagem">
+              <svg viewBox="0 0 240 180" role="img" aria-label="Foto do produto: café torrado"><rect width="240" height="180" fill="#EADFCB"/><ellipse cx="120" cy="150" rx="70" ry="10" fill="#D6C7A8"/><path d="M85 55h70l-6 90H91z" fill="#6B3F22"/><rect x="85" y="48" width="70" height="12" rx="3" fill="#4A2A15"/><rect x="98" y="82" width="44" height="34" rx="4" fill="#EADFCB"/><ellipse cx="120" cy="99" rx="9" ry="12" fill="#6B3F22"/></svg>
+              <span class="etiqueta sucesso">Em estoque</span>
+            </div>
+            <div class="produto-corpo"><small>Grãos · SKU 10231</small><h3>Café torrado em grãos 1 kg</h3><div><span class="barra-estoque"><i style="width:82%;background:#2E8B57"></i></span>412 un.</div><div class="produto-preco">R$ 58,90</div></div>
+            <div class="produto-rodape"><button class="btn btn-secundario">Editar</button><button class="btn btn-primario">Repor</button></div>
+          </article>
+          <article class="cartao produto">
+            <div class="produto-imagem">
+              <svg viewBox="0 0 240 180" role="img" aria-label="Foto do produto: leite integral"><rect width="240" height="180" fill="#DCEDEA"/><ellipse cx="120" cy="152" rx="60" ry="9" fill="#BFDAD5"/><path d="M95 60l12-22h26l12 22v88H95z" fill="#FFFFFF"/><path d="M95 60h50" stroke="#BFDAD5" stroke-width="2"/><rect x="95" y="86" width="50" height="34" fill="#2F6FB0"/><circle cx="120" cy="103" r="9" fill="#fff"/></svg>
+              <span class="etiqueta alerta">Estoque baixo</span>
+            </div>
+            <div class="produto-corpo"><small>Laticínios · SKU 20417</small><h3>Leite integral 1 L (caixa com 12)</h3><div><span class="barra-estoque"><i style="width:18%;background:#E8A33D"></i></span>36 un.</div><div class="produto-preco">R$ 71,40</div></div>
+            <div class="produto-rodape"><button class="btn btn-secundario">Editar</button><button class="btn btn-primario">Repor</button></div>
+          </article>
+          <article class="cartao produto">
+            <div class="produto-imagem">
+              <svg viewBox="0 0 240 180" role="img" aria-label="Foto do produto: suco de laranja"><rect width="240" height="180" fill="#FBF0D9"/><ellipse cx="120" cy="152" rx="56" ry="9" fill="#EFDDB4"/><rect x="106" y="34" width="28" height="16" rx="3" fill="#B87503"/><path d="M100 54h40l6 20v70a6 6 0 01-6 6h-40a6 6 0 01-6-6V74z" fill="#E8A33D"/><circle cx="120" cy="104" r="17" fill="#FBF0D9"/><circle cx="120" cy="104" r="11" fill="#E8A33D"/></svg>
+              <span class="etiqueta erro">Em falta</span>
+            </div>
+            <div class="produto-corpo"><small>Bebidas · SKU 30882</small><h3>Suco de laranja integral 900 ml</h3><div><span class="barra-estoque"><i style="width:0%"></i></span>0 un.</div><div class="produto-preco">R$ 14,25</div></div>
+            <div class="produto-rodape"><button class="btn btn-secundario">Editar</button><button class="btn btn-primario">Repor</button></div>
+          </article>
+          <article class="cartao produto">
+            <div class="produto-imagem">
+              <svg viewBox="0 0 240 180" role="img" aria-label="Foto do produto: detergente neutro"><rect width="240" height="180" fill="#E3EEF9"/><ellipse cx="120" cy="152" rx="52" ry="9" fill="#C5D9EE"/><rect x="112" y="30" width="16" height="20" rx="3" fill="#1E2A2A"/><path d="M100 56h40c6 22 10 44 6 90H94c-4-46 0-68 6-90z" fill="#2F6FB0"/><rect x="103" y="88" width="34" height="30" rx="4" fill="#E3EEF9"/></svg>
+              <span class="etiqueta sucesso">Em estoque</span>
+            </div>
+            <div class="produto-corpo"><small>Limpeza · SKU 40105</small><h3>Detergente neutro 500 ml</h3><div><span class="barra-estoque"><i style="width:64%;background:#2E8B57"></i></span>1.280 un.</div><div class="produto-preco">R$ 3,79</div></div>
+            <div class="produto-rodape"><button class="btn btn-secundario">Editar</button><button class="btn btn-primario" disabled>Repor</button></div>
+          </article>
+        </div>
+
+        <div class="cartao">
+          <div class="cartao-topo"><h2>Produtos com reposição pendente</h2><div class="acoes"><button class="btn btn-destaque">Gerar ordem de compra</button></div></div>
+          <table>
+            <thead><tr><th>Produto</th><th>Fornecedor</th><th>Estoque atual</th><th class="num">Mínimo</th><th class="num">Sugestão de compra</th><th>Previsão</th></tr></thead>
+            <tbody>
+              <tr><td><div class="celula-produto"><svg class="miniatura" viewBox="0 0 36 36"><rect width="36" height="36" fill="#FBF0D9"/><circle cx="18" cy="18" r="8" fill="#E8A33D"/></svg><div>Suco de laranja integral 900 ml<small>SKU 30882</small></div></div></td><td>Cítricos do Vale</td><td><span class="barra-estoque"><i style="width:0%"></i></span>0 un.</td><td class="num">120</td><td class="num">480 un.</td><td>27/12/2026</td></tr>
+              <tr><td><div class="celula-produto"><svg class="miniatura" viewBox="0 0 36 36"><rect width="36" height="36" fill="#DCEDEA"/><rect x="12" y="9" width="12" height="18" rx="2" fill="#fff"/></svg><div>Leite integral 1 L (caixa com 12)<small>SKU 20417</small></div></div></td><td>Laticínios Campo Novo</td><td><span class="barra-estoque"><i style="width:18%;background:#E8A33D"></i></span>36 un.</td><td class="num">200</td><td class="num">600 un.</td><td>24/12/2026</td></tr>
+              <tr><td><div class="celula-produto"><svg class="miniatura" viewBox="0 0 36 36"><rect width="36" height="36" fill="#EADFCB"/><rect x="11" y="10" width="14" height="17" rx="2" fill="#6B3F22"/></svg><div>Açúcar cristal 5 kg<small>SKU 10377</small></div></div></td><td>Usina Três Rios</td><td><span class="barra-estoque"><i style="width:27%;background:#E8A33D"></i></span>54 un.</td><td class="num">200</td><td class="num">300 un.</td><td>29/12/2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ NOVO PEDIDO ============ -->
+      <section class="pagina" id="novo-pedido">
+        <div class="trilha">Operação / Pedidos / Novo pedido</div>
+        <div class="cabecalho"><div><h1>Novo pedido</h1><p>Preencha os dados do cliente e da entrega</p></div></div>
+
+        <div class="aviso">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="7"/><path d="M9 8v4.5M9 5.5v.2"/></svg>
+          <div>Pedidos confirmados até as 14h saem para entrega no mesmo dia.</div>
+        </div>
+
+        <div class="cartao">
+          <div class="cartao-topo"><h2>Dados do pedido</h2></div>
+          <div class="cartao-corpo">
+            <form class="formulario" onsubmit="return false">
+              <div class="campo">
+                <label for="cliente">Cliente <span class="obrigatorio">*</span></label>
+                <select id="cliente"><option>Selecione um cliente</option><option>Mercado Bela Vista</option><option>Padaria Dois Irmãos</option><option>Empório Serra Azul</option></select>
+              </div>
+              <div class="campo com-erro">
+                <label for="email">E-mail para nota fiscal <span class="obrigatorio">*</span></label>
+                <input id="email" type="email" value="compras@belavista">
+                <span class="mensagem-erro">Informe um e-mail válido.</span>
+              </div>
+              <div class="campo">
+                <label for="entrega">Data de entrega</label>
+                <input id="entrega" type="date" value="2026-12-23">
+              </div>
+              <div class="campo">
+                <label for="desconto">Desconto (%)</label>
+                <input id="desconto" type="number" value="5" min="0" max="30">
+                <span class="ajuda">Máximo de 30% sem aprovação da gerência.</span>
+              </div>
+              <div class="campo">
+                <span class="rotulo">Forma de pagamento</span>
+                <div class="opcoes">
+                  <label><input type="radio" name="pagamento" checked> Pix</label>
+                  <label><input type="radio" name="pagamento"> Boleto</label>
+                  <label><input type="radio" name="pagamento"> Cartão de crédito</label>
+                </div>
+              </div>
+              <div class="campo">
+                <span class="rotulo">Opções</span>
+                <div class="opcoes">
+                  <label><input type="checkbox" checked> Enviar confirmação por e-mail</label>
+                  <label><input type="checkbox"> Entrega agendada</label>
+                </div>
+              </div>
+              <div class="campo inteiro">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <label class="interruptor"><input type="checkbox" checked aria-label="Pedido urgente"><span></span></label>
+                  <div><b>Pedido urgente</b><div class="ajuda">Passa à frente na fila de separação.</div></div>
+                </div>
+              </div>
+              <div class="campo inteiro">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" rows="3" placeholder="Instruções para a entrega"></textarea>
+              </div>
+              <div class="campo inteiro">
+                <span class="rotulo">Anexos</span>
+                <div class="area-envio">Arraste a ordem de compra aqui ou <a href="#">selecione um arquivo</a><br><small>PDF ou imagem, até 10 MB</small></div>
+              </div>
+            </form>
+          </div>
+
+          <div class="cartao-topo" style="border-top:1px solid var(--cor-borda)"><h2>Itens</h2><div class="acoes"><button class="btn btn-secundario">+ Adicionar item</button></div></div>
+          <table>
+            <thead><tr><th>Produto</th><th class="num">Quantidade</th><th class="num">Preço unitário</th><th class="num">Subtotal</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>Café torrado em grãos 1 kg</td><td class="num"><input type="number" value="24" style="width:70px;padding:5px 8px;border:1px solid var(--cor-borda);border-radius:6px;text-align:right" aria-label="Quantidade"></td><td class="num">R$ 58,90</td><td class="num">R$ 1.413,60</td><td><button class="btn-icone" aria-label="Remover item" data-abrir-modal>✕</button></td></tr>
+              <tr><td>Detergente neutro 500 ml</td><td class="num"><input type="number" value="120" style="width:70px;padding:5px 8px;border:1px solid var(--cor-borda);border-radius:6px;text-align:right" aria-label="Quantidade"></td><td class="num">R$ 3,79</td><td class="num">R$ 454,80</td><td><button class="btn-icone" aria-label="Remover item" data-abrir-modal>✕</button></td></tr>
+              <tr><td colspan="3" class="num"><b>Total com desconto</b></td><td class="num"><b>R$ 1.774,98</b></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="rodape-formulario">
+            <button class="btn btn-texto" data-ir="pedidos">Cancelar</button>
+            <button class="btn btn-secundario">Salvar rascunho</button>
+            <button class="btn btn-primario" data-aviso>Confirmar pedido</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AJUDA ============ -->
+      <section class="pagina" id="ajuda">
+        <div class="cabecalho"><div><h1>Ajuda e treinamento</h1><p>Vídeos e novidades da plataforma</p></div></div>
+
+        <div class="faixa">
+          <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#0A4242"/><path d="M18 36V22l10-5 10 5v14l-10 5z" fill="none" stroke="#E8A33D" stroke-width="2.5"/><path d="M18 22l10 5 10-5M28 27v14" stroke="#E8A33D" stroke-width="2.5" fill="none"/></svg>
+          <div><b style="font-size:16px">Novo: inventário por leitura de código de barras</b><p>Conte o estoque pelo celular e sincronize em tempo real.</p></div>
+          <button class="btn btn-destaque">Conhecer</button>
+        </div>
+
+        <div class="grade-2-igual">
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Como separar um pedido</h2></div>
+            <div class="cartao-corpo">
+              <div class="video">
+                <svg viewBox="0 0 320 180" role="img" aria-label="Capa do vídeo: prateleiras de um depósito"><rect width="320" height="180" fill="#0A4242"/><g fill="#0F5C5C"><rect x="20" y="30" width="120" height="8"/><rect x="20" y="80" width="120" height="8"/><rect x="20" y="130" width="120" height="8"/><rect x="180" y="30" width="120" height="8"/><rect x="180" y="80" width="120" height="8"/><rect x="180" y="130" width="120" height="8"/></g><g fill="#E8A33D" opacity=".85"><rect x="30" y="48" width="26" height="32"/><rect x="62" y="56" width="30" height="24"/><rect x="192" y="98" width="28" height="32"/><rect x="250" y="50" width="34" height="30"/></g><g fill="#DCEDEA" opacity=".7"><rect x="100" y="52" width="24" height="28"/><rect x="36" y="102" width="34" height="28"/><rect x="228" y="104" width="26" height="26"/></g></svg>
+                <button class="tocar" aria-label="Reproduzir vídeo"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M7 4l12 7-12 7z" fill="#1E2A2A"/></svg></button>
+                <span class="duracao">4:32</span>
+              </div>
+              <p style="margin-top:12px;color:var(--cor-texto-suave)">Passo a passo da separação, da impressão da lista até a conferência final.</p>
+            </div>
+          </div>
+
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Atividade recente</h2></div>
+            <div class="cartao-corpo">
+              <ul class="lista-atividades">
+                <li><span class="ponto" style="background:#2E8B57"></span><div><b>Pedido #10480 entregue</b><small>Empório Serra Azul · há 2 horas</small></div></li>
+                <li><span class="ponto" style="background:#E8A33D"></span><div><b>Estoque baixo: leite integral 1 L</b><small>36 unidades restantes · há 3 horas</small></div></li>
+                <li><span class="ponto" style="background:#2F6FB0"></span><div><b>Carlos Meireles atualizou 14 preços</b><small>Categoria Bebidas · ontem</small></div></li>
+                <li><span class="ponto" style="background:#C4432B"></span><div><b>Pedido #10479 cancelado</b><small>Restaurante Quintal · ontem</small></div></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modal de confirmação -->
+<div class="fundo-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal">
+    <div class="modal-corpo">
+      <div class="modal-icone"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#C4432B" stroke-width="1.8"><path d="M10 3l8 14H2z"/><path d="M10 8.5v4M10 14.8v.2"/></svg></div>
+      <div><h2 id="modal-titulo">Cancelar 2 pedidos?</h2><p>Os clientes serão avisados por e-mail. Esta ação não pode ser desfeita.</p></div>
+    </div>
+    <div class="modal-rodape">
+      <button class="btn btn-secundario" data-fechar-modal>Voltar</button>
+      <button class="btn btn-perigo" data-fechar-modal>Cancelar pedidos</button>
+    </div>
+  </div>
+</div>
+
+<div class="aviso-flutuante" id="aviso" role="status">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7BD3A1" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>
+  Pedido #10483 confirmado.
+  <button class="btn btn-texto" style="color:#E8A33D">Desfazer</button>
+</div>
+
+<script>
+  // Navegação entre páginas do mockup
+  function irPara(id) {
+    document.querySelectorAll('.pagina').forEach(function (p) { p.classList.toggle('ativa', p.id === id); });
+    document.querySelectorAll('.menu button').forEach(function (b) { b.classList.toggle('ativo', b.dataset.pagina === id); });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-pagina]').forEach(function (b) { b.addEventListener('click', function () { irPara(b.dataset.pagina); }); });
+  document.querySelectorAll('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { irPara(b.dataset.ir); }); });
+
+  // Modal
+  var modal = document.getElementById('modal');
+  document.querySelectorAll('[data-abrir-modal]').forEach(function (b) { b.addEventListener('click', function () { modal.classList.add('aberto'); }); });
+  document.querySelectorAll('[data-fechar-modal]').forEach(function (b) { b.addEventListener('click', function () { modal.classList.remove('aberto'); }); });
+
+  // Aviso flutuante
+  var aviso = document.getElementById('aviso');
+  document.querySelectorAll('[data-aviso]').forEach(function (b) { b.addEventListener('click', function () { aviso.classList.add('visivel'); setTimeout(function () { aviso.classList.remove('visivel'); }, 4000); }); });
+</script>
+</body>
+</html>

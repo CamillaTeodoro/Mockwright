@@ -1,0 +1,16 @@
+@switch (dados.tipo) {
+  @case ('sucesso') {
+    <mat-icon class="aviso-flutuante-icone aviso-flutuante-icone-sucesso">check</mat-icon>
+  }
+  @case ('erro') {
+    <mat-icon class="aviso-flutuante-icone aviso-flutuante-icone-erro">error</mat-icon>
+  }
+}
+<span class="aviso-flutuante-mensagem">{{ dados.mensagem }}</span>
+@if (dados.rotuloAcao) {
+  <div matSnackBarActions>
+    <button mat-button matSnackBarAction type="button" (click)="acionar()">
+      {{ dados.rotuloAcao }}
+    </button>
+  </div>
+}

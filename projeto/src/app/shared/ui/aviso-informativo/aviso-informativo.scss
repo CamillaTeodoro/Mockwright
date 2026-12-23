@@ -1,0 +1,35 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+}
+
+mat-card {
+  @include mat.card-overrides(
+    (
+      outlined-container-color: var(--cor-info-fundo),
+      outlined-container-shape: var(--raio-pequeno),
+      outlined-outline-width: 0,
+    )
+  );
+
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--espaco-10);
+  padding: var(--espaco-12) var(--espaco-14);
+  color: var(--cor-info-texto);
+  box-shadow: none;
+}
+
+mat-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

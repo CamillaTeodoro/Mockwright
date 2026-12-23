@@ -1,0 +1,79 @@
+@use '@angular/material' as mat;
+
+:host {
+  --cor-foco: var(--cor-foco-sobre-escuro);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background-color: var(--cor-primaria-escura);
+}
+
+img,
+video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+img {
+  object-fit: cover;
+}
+
+// O contorno fica por dentro: por fora, o recorte da caixa o esconderia.
+video:focus-visible:focus-visible {
+  outline-offset: -2px;
+}
+
+button {
+  @include mat.fab-overrides(
+    (
+      container-color: var(--cor-destaque),
+      foreground-color: var(--cor-texto-sobre-destaque),
+      state-layer-color: var(--cor-texto-sobre-destaque),
+      container-shape: var(--raio-pilula),
+      container-elevation-shadow: none,
+      hover-container-elevation-shadow: none,
+      focus-container-elevation-shadow: none,
+      pressed-container-elevation-shadow: none,
+    )
+  );
+
+  position: absolute;
+  inset: 0;
+  width: 60px;
+  height: 60px;
+  margin: auto;
+}
+
+mat-icon {
+  font-variation-settings: 'FILL' 1;
+}
+
+.duracao,
+.faixa {
+  position: absolute;
+  background-color: var(--cor-video-duracao-fundo);
+  color: var(--cor-texto-sobre-primaria);
+}
+
+.duracao {
+  right: 10px;
+  bottom: 10px;
+  padding: var(--espaco-2) var(--espaco-6);
+  border-radius: var(--raio-mini);
+  font-size: var(--fonte-tamanho-12);
+}
+
+.faixa {
+  top: 50%;
+  right: 0;
+  left: 0;
+  transform: translateY(-50%);
+  padding: var(--espaco-8) var(--espaco-12);
+  text-align: center;
+}

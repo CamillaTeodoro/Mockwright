@@ -1,0 +1,124 @@
+// Design tokens. Fonte: specs/decisoes-projeto.md, seção "Paleta e tokens".
+:root {
+  color-scheme: light;
+
+  --cor-primaria: #0f5c5c;
+  --cor-primaria-escura: #0a4242;
+  --cor-primaria-clara: #dcedea;
+  --cor-primaria-texto: #0f5c5c;
+  --cor-destaque: #e8a33d;
+  --cor-fundo: #f5f3ee;
+  --cor-superficie: #ffffff;
+  --cor-superficie-suave: #faf9f5;
+  --cor-borda: #e2ded5;
+  --cor-texto: #1e2a2a;
+  --cor-texto-suave: #647070;
+  --cor-texto-sobre-primaria: #ffffff;
+  --cor-texto-sobre-destaque: #1e2a2a;
+  --cor-sucesso: #2e8b57;
+  --cor-sucesso-texto: #28794c;
+  --cor-sucesso-fundo: #e3f3ea;
+  --cor-sucesso-clara: #7bd3a1;
+  --cor-alerta: #b87503;
+  --cor-alerta-texto: #976002;
+  --cor-alerta-fundo: #fbf0d9;
+  --cor-erro: #c4432b;
+  --cor-erro-texto: #b83f28;
+  --cor-erro-fundo: #fbe6e1;
+  --cor-info: #2f6fb0;
+  --cor-info-texto: #2e6cab;
+  --cor-info-fundo: #e3eef9;
+  --cor-inversa-fundo: #1e2a2a;
+  --cor-menu-texto: rgba(255, 255, 255, 0.78);
+  --cor-menu-texto-suave: rgba(255, 255, 255, 0.55);
+  --cor-menu-rodape: rgba(255, 255, 255, 0.7);
+  --cor-menu-hover: rgba(255, 255, 255, 0.08);
+  --cor-menu-borda: rgba(255, 255, 255, 0.12);
+  --cor-faixa-texto-suave: rgba(255, 255, 255, 0.85);
+  --cor-sobreposicao: rgba(30, 42, 42, 0.45);
+  --cor-video-duracao-fundo: rgba(0, 0, 0, 0.6);
+  --cor-grafico-area: rgba(15, 92, 92, 0.08);
+  --cor-foco: #0f5c5c;
+  --cor-foco-sobre-escuro: #e8a33d;
+
+  // Marcação de caixa, rádio e interruptor (aliases da paleta).
+  --cor-marcado: var(--cor-primaria);
+  --cor-marcado-sinal: var(--cor-texto-sobre-primaria);
+
+  --sombra-cartao: 0 1px 2px rgba(30, 42, 42, 0.06), 0 4px 12px rgba(30, 42, 42, 0.05);
+  --sombra-segmento: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --sombra-modal: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+  --fonte-familia: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --fonte-tamanho-11: 11px;
+  --fonte-tamanho-12: 12px;
+  --fonte-tamanho-13: 13px;
+  --fonte-tamanho-14: 14px;
+  --fonte-tamanho-15: 15px;
+  --fonte-tamanho-16: 16px;
+  --fonte-tamanho-17: 17px;
+  --fonte-tamanho-18: 18px;
+  --fonte-tamanho-22: 22px;
+  --fonte-tamanho-26: 26px;
+  --fonte-tamanho-base: var(--fonte-tamanho-14);
+  --fonte-peso-normal: 400;
+  --fonte-peso-medio: 600;
+  --fonte-peso-forte: 700;
+
+  --raio: 10px;
+  --raio-pequeno: 6px;
+  --raio-medio: 8px;
+  --raio-mini: 4px;
+  --raio-pilula: 99px;
+
+  --espaco-2: 2px;
+  --espaco-3: 3px;
+  --espaco-4: 4px;
+  --espaco-6: 6px;
+  --espaco-8: 8px;
+  --espaco-9: 9px;
+  --espaco-10: 10px;
+  --espaco-12: 12px;
+  --espaco-14: 14px;
+  --espaco-16: 16px;
+  --espaco-18: 18px;
+  --espaco-20: 20px;
+  --espaco-22: 22px;
+  --espaco-24: 24px;
+  --espaco-28: 28px;
+  --espaco-32: 32px;
+  --espaco-40: 40px;
+  --largura-menu-lateral: 232px;
+}
+
+html[data-tema='escuro'] {
+  color-scheme: dark;
+
+  --cor-primaria-clara: #164a48;
+  --cor-primaria-texto: #7cc9c0;
+  --cor-fundo: #081c1c;
+  --cor-superficie: #0e2828;
+  --cor-superficie-suave: #133131;
+  --cor-borda: #274746;
+  --cor-texto: #e6efed;
+  --cor-texto-suave: #9fb3b1;
+  --cor-sucesso-texto: #6faf8b;
+  --cor-sucesso-fundo: #153e32;
+  --cor-alerta-texto: #ca9842;
+  --cor-alerta-fundo: #333920;
+  --cor-erro-texto: #d78171;
+  --cor-erro-fundo: #362e29;
+  --cor-info-texto: #78a1cc;
+  --cor-info-fundo: #153846;
+  --cor-inversa-fundo: #274746;
+  --cor-sobreposicao: rgba(0, 0, 0, 0.6);
+  --cor-grafico-area: rgba(124, 201, 192, 0.12);
+  --cor-foco: #7cc9c0;
+
+  --cor-marcado: var(--cor-primaria-texto);
+  --cor-marcado-sinal: var(--cor-texto-sobre-destaque);
+
+  --sombra-cartao: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --sombra-segmento: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sombra-modal: 0 20px 60px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,48 @@
+@use '@angular/material' as mat;
+
+:host {
+  @include mat.dialog-overrides(
+    (
+      with-actions-content-padding: var(--espaco-22),
+      actions-padding: var(--espaco-14) var(--espaco-22),
+    )
+  );
+}
+
+.corpo {
+  display: flex;
+  gap: var(--espaco-14);
+}
+
+.circulo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+}
+
+.textos {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.titulo {
+  margin-bottom: var(--espaco-6);
+  color: var(--cor-texto);
+  font-size: var(--fonte-tamanho-16);
+  font-weight: var(--fonte-peso-forte);
+}
+
+.rodape {
+  border-top-color: var(--cor-borda);
+}

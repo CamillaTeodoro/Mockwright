@@ -1,0 +1,54 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: inline-block;
+}
+
+button[mat-button] {
+  min-width: 0;
+}
+
+.gatilho {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-12);
+}
+
+.iniciais {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--raio-pilula);
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-sobre-destaque);
+  font-size: var(--fonte-tamanho-13);
+  font-weight: var(--fonte-peso-forte);
+}
+
+.usuario {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.nome {
+  color: var(--cor-texto);
+  font-size: var(--fonte-tamanho-14);
+  font-weight: var(--fonte-peso-forte);
+}
+
+.cargo {
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-tamanho-12);
+  font-weight: var(--fonte-peso-normal);
+}
+
+@media (max-width: bp.$bp-celular) {
+  .usuario {
+    display: none;
+  }
+}

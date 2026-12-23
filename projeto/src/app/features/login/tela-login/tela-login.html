@@ -1,0 +1,91 @@
+<main>
+  <mat-card appearance="outlined">
+    <mat-card-content class="conteudo">
+      <div class="marca">
+        <img src="assets/marca.svg" alt="" width="28" height="28" />
+        <span i18n>Lume Estoque</span>
+      </div>
+      <h1 i18n>Entrar</h1>
+      <p class="subtitulo" i18n>Acesse o painel de estoque e pedidos.</p>
+
+      <form
+        novalidate
+        aria-label="Entrar"
+        i18n-aria-label
+        [formGroup]="formulario"
+        (ngSubmit)="enviar()"
+      >
+        <div class="campo">
+          <label for="tela-login-email">
+            <ng-container i18n>E-mail</ng-container>&ngsp;
+            <span class="obrigatorio" aria-hidden="true">*</span>
+          </label>
+          <mat-form-field>
+            <input
+              #email
+              matInput
+              id="tela-login-email"
+              type="email"
+              autocomplete="username"
+              formControlName="email"
+            />
+            <mat-error>
+              @if (formulario.controls.email.hasError('required')) {
+                <ng-container i18n>Informe o e-mail.</ng-container>
+              } @else {
+                <ng-container i18n>Informe um e-mail válido.</ng-container>
+              }
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="campo">
+          <label for="tela-login-senha">
+            <ng-container i18n>Senha</ng-container>&ngsp;
+            <span class="obrigatorio" aria-hidden="true">*</span>
+          </label>
+          <mat-form-field class="campo-senha">
+            <input
+              #senha
+              matInput
+              id="tela-login-senha"
+              autocomplete="current-password"
+              formControlName="senha"
+              [type]="senhaVisivel() ? 'text' : 'password'"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              [attr.aria-label]="rotuloSenha()"
+              [disabled]="carregando()"
+              (click)="alternarSenha()"
+            >
+              <mat-icon>{{ senhaVisivel() ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error i18n>Informe a senha.</mat-error>
+          </mat-form-field>
+        </div>
+
+        @if (falhou()) {
+          <p class="erro" role="alert" i18n>E-mail ou senha inválidos.</p>
+        }
+
+        <!-- Sem o preventDefault, o campo perderia o foco, o erro dele empurraria o botão e
+             o clique se perderia. -->
+        <button
+          mat-flat-button
+          type="submit"
+          [disabled]="carregando()"
+          (mousedown)="$event.preventDefault()"
+        >
+          @if (carregando()) {
+            <ng-container i18n>Entrando…</ng-container>
+          } @else {
+            <ng-container i18n>Entrar</ng-container>
+          }
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</main>

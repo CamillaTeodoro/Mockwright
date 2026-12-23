@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+// Sem isto, o fundo do paginador cobriria a borda nos cantos arredondados do cartão.
+mat-card {
+  overflow: hidden;
+}

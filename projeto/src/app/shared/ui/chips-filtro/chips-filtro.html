@@ -1,0 +1,12 @@
+@if (opcoes().length > 0) {
+  <mat-chip-listbox
+    [attr.aria-label]="rotuloAcessivel()"
+    [value]="valor()"
+    [hideSingleSelectionIndicator]="true"
+    (change)="aoMudar($event)"
+  >
+    @for (opcao of opcoes(); track opcao.valor) {
+      <mat-chip-option [value]="opcao.valor">{{ opcao.rotulo }}</mat-chip-option>
+    }
+  </mat-chip-listbox>
+}

@@ -1,0 +1,140 @@
+// Botões: mat-flat-button (primário), mat-stroked-button (secundário), mat-button (texto),
+// classes botao-perigo e botao-destaque, e mat-icon-button.
+@use '@angular/material' as mat;
+
+@mixin _preenchido($fundo, $texto) {
+  @include mat.button-overrides(
+    (
+      filled-container-color: $fundo,
+      filled-label-text-color: $texto,
+      filled-state-layer-color: $texto,
+      filled-disabled-container-color: $fundo,
+      filled-disabled-label-text-color: $texto,
+    )
+  );
+}
+
+@mixin _contorno($borda, $texto) {
+  @include mat.button-overrides(
+    (
+      outlined-outline-color: $borda,
+      outlined-label-text-color: $texto,
+      outlined-state-layer-color: $texto,
+      outlined-disabled-outline-color: $borda,
+      outlined-disabled-label-text-color: $texto,
+    )
+  );
+}
+
+@mixin estilos {
+  html {
+    @include mat.button-overrides(
+      (
+        filled-container-shape: var(--raio-pequeno),
+        filled-container-height: 36px,
+        filled-horizontal-padding: var(--espaco-14),
+        filled-label-text-weight: var(--fonte-peso-medio),
+        filled-icon-spacing: var(--espaco-6),
+        filled-icon-offset: 0,
+        outlined-container-shape: var(--raio-pequeno),
+        outlined-container-height: 36px,
+        outlined-horizontal-padding: var(--espaco-14),
+        outlined-label-text-weight: var(--fonte-peso-medio),
+        outlined-icon-spacing: var(--espaco-6),
+        outlined-icon-offset: 0,
+        text-container-shape: var(--raio-pequeno),
+        text-container-height: 36px,
+        text-horizontal-padding: var(--espaco-8),
+        text-with-icon-horizontal-padding: var(--espaco-8),
+        text-label-text-weight: var(--fonte-peso-medio),
+        text-icon-spacing: var(--espaco-6),
+        text-icon-offset: 0,
+        text-label-text-color: var(--cor-primaria-texto),
+        text-state-layer-color: var(--cor-primaria-texto),
+        text-disabled-label-text-color: var(--cor-primaria-texto),
+        // Variante elevada: o projeto não a usa, mas o Material a usa por dentro
+        // (botão "Fechar calendário" do datepicker). Sem isto ela herdaria --mat-sys-primary,
+        // sem contraste no tema escuro.
+        protected-container-shape: var(--raio-pequeno),
+        protected-container-color: var(--cor-superficie),
+        protected-label-text-color: var(--cor-primaria-texto),
+        protected-state-layer-color: var(--cor-primaria-texto),
+        protected-disabled-container-color: var(--cor-superficie),
+        protected-disabled-label-text-color: var(--cor-primaria-texto),
+      )
+    );
+    @include mat.icon-button-overrides(
+      (
+        state-layer-size: 32px,
+        icon-size: 18px,
+        container-shape: var(--raio-pequeno),
+        icon-color: var(--cor-texto),
+        disabled-icon-color: var(--cor-texto),
+      )
+    );
+  }
+
+  [mat-flat-button] {
+    @include _preenchido(var(--cor-primaria), var(--cor-texto-sobre-primaria));
+  }
+
+  [mat-flat-button]:hover:not(:disabled, [aria-disabled='true']) {
+    @include _preenchido(var(--cor-primaria-escura), var(--cor-texto-sobre-primaria));
+  }
+
+  [mat-flat-button].botao-perigo,
+  [mat-flat-button].botao-perigo:hover:not(:disabled, [aria-disabled='true']) {
+    @include _preenchido(var(--cor-erro), var(--cor-texto-sobre-primaria));
+  }
+
+  [mat-flat-button].botao-destaque,
+  [mat-flat-button].botao-destaque:hover:not(:disabled, [aria-disabled='true']) {
+    @include _preenchido(var(--cor-destaque), var(--cor-texto-sobre-destaque));
+  }
+
+  // "html" supera o fundo transparente do Material.
+  html [mat-stroked-button] {
+    @include _contorno(var(--cor-borda), var(--cor-texto));
+
+    background-color: var(--cor-superficie);
+  }
+
+  html [mat-stroked-button]:hover:not(:disabled, [aria-disabled='true']) {
+    @include _contorno(var(--cor-primaria-texto), var(--cor-primaria-texto));
+  }
+
+  // "html" supera as regras do Material (display, padding e "border: none"), que têm a mesma
+  // especificidade do seletor de atributo e venciam pela ordem de carga.
+  html [mat-icon-button] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid transparent;
+  }
+
+  // Ícone de 18px centralizado no botão de 32px (o token icon-size não chega ao mat-icon).
+  html [mat-icon-button] mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    line-height: 18px;
+  }
+
+  [mat-icon-button]:hover:not(:disabled, [aria-disabled='true']),
+  mat-paginator button:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: var(--cor-fundo);
+    border-color: var(--cor-borda);
+  }
+
+  [mat-flat-button],
+  [mat-stroked-button],
+  [mat-button],
+  [mat-icon-button] {
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+}

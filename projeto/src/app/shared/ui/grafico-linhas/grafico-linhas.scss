@@ -1,0 +1,46 @@
+@use '@angular/cdk' as cdk;
+
+@include cdk.a11y-visually-hidden;
+
+:host {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-16);
+  margin-bottom: var(--espaco-10);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-tamanho-12);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-6);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.quadrado {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--raio-mini);
+
+  &.atual {
+    background-color: var(--cor-primaria-texto);
+  }
+
+  &.anterior {
+    background-color: var(--cor-destaque);
+  }
+}
+
+.grafico {
+  width: 100%;
+  height: 240px;
+}

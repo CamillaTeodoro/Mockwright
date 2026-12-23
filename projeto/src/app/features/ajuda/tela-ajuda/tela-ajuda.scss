@@ -1,0 +1,27 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+app-faixa-destaque {
+  margin-bottom: var(--espaco-16);
+}
+
+// minmax(0, ...) mantém as colunas iguais, qualquer que seja o conteúdo.
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-16);
+}
+
+.texto-video {
+  margin-top: var(--espaco-12);
+  color: var(--cor-texto-suave);
+}
+
+@media (max-width: bp.$bp-tablet) {
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
