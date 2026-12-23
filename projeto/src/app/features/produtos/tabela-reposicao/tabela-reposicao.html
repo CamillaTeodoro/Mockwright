@@ -1,0 +1,59 @@
+@if (itens().length === 0) {
+  <app-mensagem-estado tipo="vazio" [mensagem]="mensagemVazio" />
+} @else {
+  <div class="rolagem">
+    <table
+      mat-table
+      [dataSource]="itens()"
+      aria-label="Produtos com reposição pendente"
+      i18n-aria-label
+    >
+      <ng-container matColumnDef="produto">
+        <th mat-header-cell *matHeaderCellDef i18n>Produto</th>
+        <td mat-cell *matCellDef="let item">
+          <app-celula-produto [nome]="item.nome" [sku]="item.sku" [imagemUrl]="item.imagemUrl" />
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fornecedor">
+        <th mat-header-cell *matHeaderCellDef i18n>Fornecedor</th>
+        <td mat-cell *matCellDef="let item">
+          <span class="fornecedor celula-truncada" [matTooltip]="item.fornecedor">{{
+            item.fornecedor
+          }}</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="estoque">
+        <th mat-header-cell *matHeaderCellDef i18n>Estoque atual</th>
+        <td mat-cell *matCellDef="let item">
+          <app-barra-estoque
+            [percentual]="item.percentualEstoque"
+            [situacao]="item.situacao"
+            [quantidade]="item.estoque"
+          />
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="minimo">
+        <th mat-header-cell *matHeaderCellDef class="num" i18n>Mínimo</th>
+        <td mat-cell *matCellDef="let item" class="num">{{ item.minimo | number }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="sugestao">
+        <th mat-header-cell *matHeaderCellDef class="num" i18n>Sugestão de compra</th>
+        <td mat-cell *matCellDef="let item" class="num" i18n>
+          {{ item.sugestaoCompra | number }} un.
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="previsao">
+        <th mat-header-cell *matHeaderCellDef i18n>Previsão</th>
+        <td mat-cell *matCellDef="let item">{{ item.previsao | date: 'dd/MM/yyyy' }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+      <tr mat-row *matRowDef="let item; columns: colunas"></tr>
+    </table>
+  </div>
+}

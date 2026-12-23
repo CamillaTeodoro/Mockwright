@@ -1,0 +1,14 @@
+@use '@angular/cdk' as cdk;
+
+@include cdk.a11y-visually-hidden;
+
+:host {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+
+.grafico {
+  width: 100%;
+  height: 210px;
+}

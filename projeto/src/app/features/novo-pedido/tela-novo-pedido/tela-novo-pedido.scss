@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+app-aviso-informativo {
+  display: block;
+  margin-bottom: var(--espaco-16);
+}
+
+// O Material dá margem inferior ao título dentro do topo do cartão.
+mat-card-header h2 {
+  margin: 0;
+}
+
+.topo-itens {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.erro-itens {
+  padding: var(--espaco-8) var(--espaco-18) var(--espaco-12);
+  color: var(--cor-erro-texto);
+  font-size: var(--fonte-tamanho-12);
+}
+
+mat-card-actions.rodape {
+  flex-wrap: wrap;
+  gap: var(--espaco-8);
+  padding: var(--espaco-14) var(--espaco-18);
+  border-top: 1px solid var(--cor-borda);
+}

@@ -1,0 +1,13 @@
+// A aparência vem dos estilos globais do mat-button-toggle-group (tema).
+:host {
+  display: inline-block;
+}
+
+// A classe do Material sobrepõe o raio e a borda do estilo global, e o recorte do
+// grupo cortaria o contorno de foco das opções. No mockup não há espaço entre elas.
+mat-button-toggle-group {
+  overflow: visible;
+  border: 0;
+  border-radius: var(--raio-pequeno);
+  gap: 0;
+}

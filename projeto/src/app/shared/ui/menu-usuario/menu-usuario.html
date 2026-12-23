@@ -1,0 +1,16 @@
+<button mat-button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="rotulo()">
+  <span class="gatilho">
+    <span class="iniciais" aria-hidden="true">{{ iniciais() }}</span>
+    <span class="usuario">
+      <span class="nome">{{ nome() }}</span>
+      <span class="cargo">{{ cargo() }}</span>
+    </span>
+  </span>
+</button>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item type="button" (click)="sair.emit()">
+    <mat-icon>logout</mat-icon>
+    <span i18n>Sair</span>
+  </button>
+</mat-menu>

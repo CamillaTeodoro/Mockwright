@@ -1,0 +1,31 @@
+<div class="marca">
+  <img src="assets/marca.svg" alt="" width="28" height="28" />
+  <span>{{ nomeMarca() }}</span>
+</div>
+
+<div class="navegacao">
+  <div class="titulo">{{ tituloGrupo() }}</div>
+  <mat-nav-list class="lista" aria-label="Principal" i18n-aria-label>
+    @for (link of links(); track link.rota) {
+      <a
+        mat-list-item
+        class="item"
+        [routerLink]="link.rota"
+        routerLinkActive
+        #situacao="routerLinkActive"
+        [routerLinkActiveOptions]="correspondencia"
+        [activated]="situacao.isActive"
+        [attr.aria-label]="link.nomeAcessivel"
+      >
+        <span matListItemTitle class="linha">
+          <span class="rotulo">{{ link.rotulo }}</span>
+          @if (link.pendentes) {
+            <span class="contador">{{ link.pendentes }}</span>
+          }
+        </span>
+      </a>
+    }
+  </mat-nav-list>
+</div>
+
+<div class="rodape">{{ rodape() }}</div>

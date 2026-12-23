@@ -1,0 +1,92 @@
+<app-cabecalho-pagina
+  [trilha]="trilha"
+  titulo="Novo pedido"
+  i18n-titulo
+  subtitulo="Preencha os dados do cliente e da entrega"
+  i18n-subtitulo
+/>
+
+<app-aviso-informativo
+  texto="Pedidos confirmados até as 14h saem para entrega no mesmo dia."
+  i18n-texto
+/>
+
+<mat-card appearance="outlined" [attr.aria-busy]="estado() === 'carregando' ? 'true' : null">
+  @switch (estado()) {
+    @case ('carregando') {
+      <mat-card-header>
+        <h2 mat-card-title i18n>Dados do pedido</h2>
+      </mat-card-header>
+      <mat-card-content>
+        <app-skeleton [quantidade]="6" />
+      </mat-card-content>
+    }
+    @case ('erro') {
+      <mat-card-content>
+        <app-mensagem-estado
+          tipo="erro"
+          [mensagem]="mensagemErro"
+          [rotuloAcao]="rotuloTentarDeNovo"
+          (acao)="carregar()"
+        />
+      </mat-card-content>
+    }
+    @case ('pronto') {
+      <mat-card-header>
+        <h2 mat-card-title i18n>Dados do pedido</h2>
+      </mat-card-header>
+      <mat-card-content>
+        <app-formulario-pedido
+          [formulario]="formulario"
+          [clientes]="clientes()"
+          [dataMinima]="hoje"
+        />
+      </mat-card-content>
+
+      <mat-card-header class="topo-itens">
+        <h2 mat-card-title i18n>Itens</h2>
+        <div class="cartao-acoes">
+          <button
+            mat-stroked-button
+            type="button"
+            [disabled]="enviando()"
+            (click)="adicionarItem()"
+            i18n
+          >
+            + Adicionar item
+          </button>
+        </div>
+      </mat-card-header>
+      <app-tabela-itens-pedido
+        [itens]="itens()"
+        [desconto]="desconto()"
+        [bloqueado]="enviando()"
+        (quantidadeAlterada)="alterarQuantidade($event)"
+        (remover)="removerItem($event)"
+      />
+      @if (faltamItens()) {
+        <p class="erro-itens" role="alert" i18n>Adicione pelo menos um item.</p>
+      }
+
+      <mat-card-actions class="rodape" align="end">
+        <a mat-button routerLink="/pedidos" i18n>Cancelar</a>
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="enviando()"
+          (click)="salvarRascunho()"
+          i18n
+        >
+          Salvar rascunho
+        </button>
+        <button mat-flat-button type="button" [disabled]="enviando()" (click)="confirmar()">
+          @if (enviando()) {
+            <ng-container i18n>Confirmando…</ng-container>
+          } @else {
+            <ng-container i18n>Confirmar pedido</ng-container>
+          }
+        </button>
+      </mat-card-actions>
+    }
+  }
+</mat-card>

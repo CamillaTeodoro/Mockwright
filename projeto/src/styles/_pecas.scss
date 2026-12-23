@@ -1,0 +1,297 @@
+// Cartão, tabela, paginador, diálogo, snackbar, superfícies sobrepostas, tooltip,
+// progresso, ordenação, segmentado, chips e toolbar.
+@use '@angular/material' as mat;
+
+@mixin estilos {
+  html {
+    @include mat.card-overrides(
+      (
+        outlined-container-color: var(--cor-superficie),
+        outlined-outline-color: var(--cor-borda),
+        outlined-outline-width: 1px,
+        outlined-container-shape: var(--raio),
+        title-text-size: var(--fonte-tamanho-15),
+        title-text-weight: var(--fonte-peso-forte),
+        title-text-line-height: 1.43,
+        subtitle-text-color: var(--cor-texto-suave),
+      )
+    );
+    @include mat.table-overrides(
+      (
+        background-color: var(--cor-superficie),
+        header-headline-color: var(--cor-texto-suave),
+        header-headline-size: var(--fonte-tamanho-12),
+        header-headline-weight: var(--fonte-peso-medio),
+        row-item-label-text-color: var(--cor-texto),
+        row-item-label-text-size: var(--fonte-tamanho-14),
+        row-item-outline-color: var(--cor-borda),
+        row-item-outline-width: 1px,
+        header-container-height: 40px,
+        row-item-container-height: 48px,
+      )
+    );
+    @include mat.paginator-overrides(
+      (
+        container-background-color: var(--cor-superficie),
+        container-text-color: var(--cor-texto-suave),
+        enabled-icon-color: var(--cor-texto),
+        disabled-icon-color: var(--cor-texto),
+        form-field-container-height: 36px,
+      )
+    );
+    @include mat.dialog-overrides(
+      (
+        container-color: var(--cor-superficie),
+        container-shape: var(--raio),
+        container-max-width: 440px,
+        container-small-max-width: 440px,
+        container-elevation-shadow: var(--sombra-modal),
+        subhead-color: var(--cor-texto),
+        subhead-size: var(--fonte-tamanho-16),
+        subhead-weight: var(--fonte-peso-forte),
+        supporting-text-color: var(--cor-texto-suave),
+        supporting-text-size: var(--fonte-tamanho-14),
+      )
+    );
+    @include mat.snack-bar-overrides(
+      (
+        container-color: var(--cor-inversa-fundo),
+        supporting-text-color: var(--cor-texto-sobre-primaria),
+        button-color: var(--cor-destaque),
+        container-shape: var(--raio-pequeno),
+      )
+    );
+    @include mat.menu-overrides(
+      (
+        container-color: var(--cor-superficie),
+        container-shape: var(--raio-medio),
+        container-elevation-shadow: none,
+        item-label-text-color: var(--cor-texto),
+        item-icon-color: var(--cor-texto),
+        item-hover-state-layer-color: var(--cor-superficie-suave),
+        item-focus-state-layer-color: var(--cor-superficie-suave),
+        divider-color: var(--cor-borda),
+      )
+    );
+    @include mat.option-overrides(
+      (
+        label-text-color: var(--cor-texto),
+        hover-state-layer-color: var(--cor-superficie-suave),
+        focus-state-layer-color: var(--cor-superficie-suave),
+        selected-state-layer-color: var(--cor-primaria),
+        selected-state-label-text-color: var(--cor-texto-sobre-primaria),
+      )
+    );
+    @include mat.pseudo-checkbox-overrides(
+      (
+        minimal-selected-checkmark-color: var(--cor-texto-sobre-primaria),
+      )
+    );
+    @include mat.tooltip-overrides(
+      (
+        container-color: var(--cor-inversa-fundo),
+        supporting-text-color: var(--cor-texto-sobre-primaria),
+        container-shape: var(--raio-mini),
+      )
+    );
+    @include mat.progress-bar-overrides(
+      (
+        track-color: var(--cor-borda),
+        track-height: 6px,
+        active-indicator-height: 6px,
+        track-shape: var(--raio-pilula),
+      )
+    );
+    @include mat.sort-overrides(
+      (
+        arrow-color: var(--cor-primaria-texto),
+      )
+    );
+    @include mat.button-toggle-overrides(
+      (
+        height: 28px,
+        shape: var(--raio-mini),
+        background-color: transparent,
+        text-color: var(--cor-texto-suave),
+        label-text-size: var(--fonte-tamanho-12),
+        label-text-weight: var(--fonte-peso-normal),
+        state-layer-color: transparent,
+        divider-color: transparent,
+        selected-state-background-color: var(--cor-superficie),
+        selected-state-text-color: var(--cor-texto),
+        disabled-state-background-color: transparent,
+        disabled-state-text-color: var(--cor-texto-suave),
+      )
+    );
+    @include mat.toolbar-overrides(
+      (
+        container-background-color: var(--cor-superficie),
+        container-text-color: var(--cor-texto),
+      )
+    );
+  }
+
+  // Cartão. Topo: mat-card-header (ações com a classe cartao-acoes); corpo: mat-card-content.
+  // A sombra entra pelo token de elevação do cartão outlined: uma regra de box-shadow
+  // direta perde para a especificidade da regra do Material.
+  mat-card {
+    @include mat.card-overrides(
+      (
+        outlined-container-elevation: var(--sombra-cartao),
+      )
+    );
+  }
+
+  mat-card mat-card-header:nth-child(n) {
+    align-items: center;
+    gap: var(--espaco-12);
+    padding: var(--espaco-14) var(--espaco-18);
+    border-bottom: 1px solid var(--cor-borda);
+  }
+
+  mat-card mat-card-content:nth-child(n):nth-child(n) {
+    padding: var(--espaco-18);
+  }
+
+  .cartao-acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-8);
+    margin-left: auto;
+  }
+
+  // Tabela (usar <table mat-table>).
+  table[mat-table] {
+    width: 100%;
+  }
+
+  table[mat-table] th[mat-header-cell]:nth-child(n) {
+    padding: var(--espaco-10) var(--espaco-18);
+    background-color: var(--cor-superficie-suave);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  table[mat-table] td[mat-cell]:nth-child(n) {
+    padding: var(--espaco-12) var(--espaco-18);
+  }
+
+  table[mat-table] tr[mat-row]:hover {
+    background-color: var(--cor-superficie-suave);
+  }
+
+  table[mat-table] tr[mat-row][aria-selected='true'] {
+    background-color: var(--cor-primaria-clara);
+  }
+
+  table[mat-table] .num:nth-child(n) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // O título de coluna numérica precisa de especificidade maior que a regra do cabeçalho acima.
+  table[mat-table] th[mat-header-cell].num:nth-child(n) {
+    text-align: right;
+  }
+
+  // Cabeçalho ordenável alinhado à direita.
+  table[mat-table] th.num[mat-sort-header] > div {
+    justify-content: flex-end;
+  }
+
+  .celula-truncada {
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  mat-paginator button:disabled,
+  mat-paginator button[aria-disabled='true'] {
+    opacity: 0.45;
+  }
+
+  // Diálogo: fundo escurecido (classe aplicada por MAT_DIALOG_DEFAULT_OPTIONS).
+  .fundo-modal {
+    background-color: var(--cor-sobreposicao);
+  }
+
+  // Painéis de mat-menu e mat-select (classe aplicada pelas opções padrão em provedores-ui).
+  .superficie-sobreposta > * {
+    border: 1px solid var(--cor-borda);
+  }
+
+  mat-option[aria-selected='true'] {
+    @include mat.option-overrides(
+      (
+        label-text-color: var(--cor-texto-sobre-primaria),
+        hover-state-layer-color: var(--cor-primaria),
+        focus-state-layer-color: var(--cor-primaria),
+      )
+    );
+  }
+
+  // Seletor segmentado.
+  // :nth-child(n) eleva a especificidade acima da regra de aparência do Material,
+  // que fixava raio de 4px e borda no grupo. Sem espaço entre os segmentos, como no mockup.
+  mat-button-toggle-group:nth-child(n):nth-child(n) {
+    gap: 0;
+    padding: var(--espaco-3);
+    border: 0;
+    border-radius: var(--raio-pequeno);
+    background-color: var(--cor-fundo);
+  }
+
+  mat-button-toggle {
+    border-radius: var(--raio-mini);
+  }
+
+  mat-button-toggle:has([aria-checked='true'], [aria-pressed='true']) {
+    @include mat.button-toggle-overrides(
+      (
+        label-text-weight: var(--fonte-peso-medio),
+      )
+    );
+
+    box-shadow: var(--sombra-segmento);
+  }
+
+  // Chips de filtro (mat-chip-listbox).
+  mat-chip-listbox {
+    @include mat.chips-overrides(
+      (
+        container-shape-radius: var(--raio-pilula),
+        outline-color: var(--cor-borda),
+        outline-width: 1px,
+        label-text-color: var(--cor-texto),
+        label-text-size: var(--fonte-tamanho-14),
+        label-text-weight: var(--fonte-peso-normal),
+        elevated-container-color: var(--cor-superficie),
+        elevated-selected-container-color: var(--cor-primaria),
+        selected-label-text-color: var(--cor-texto-sobre-primaria),
+        hover-state-layer-color: transparent,
+        focus-state-layer-color: transparent,
+        selected-hover-state-layer-color: transparent,
+        selected-focus-state-layer-color: transparent,
+        focus-outline-color: var(--cor-borda),
+      )
+    );
+  }
+
+  mat-chip-listbox mat-chip-option {
+    background-color: var(--cor-superficie);
+  }
+
+  mat-chip-listbox mat-chip-option:has([aria-selected='true']) {
+    @include mat.chips-overrides(
+      (
+        outline-color: var(--cor-primaria),
+        focus-outline-color: var(--cor-primaria),
+        flat-selected-outline-width: 1px,
+        label-text-weight: var(--fonte-peso-medio),
+      )
+    );
+
+    background-color: var(--cor-primaria);
+  }
+}

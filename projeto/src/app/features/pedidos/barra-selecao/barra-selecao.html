@@ -1,0 +1,23 @@
+@if (quantidade() >= 1) {
+  <div class="faixa" role="region" i18n-aria-label aria-label="Ações para pedidos selecionados">
+    <mat-toolbar>
+      <span aria-live="polite">{{ contagem() }}</span>
+    </mat-toolbar>
+    <!-- Fora da barra: dentro dela o Material recolore os botões. -->
+    <button mat-stroked-button type="button" (click)="imprimirEtiquetas.emit()" i18n>
+      Imprimir etiquetas
+    </button>
+    <button mat-stroked-button type="button" (click)="marcarEnviado.emit()" i18n>
+      Marcar como enviado
+    </button>
+    <button
+      mat-flat-button
+      type="button"
+      class="botao-perigo"
+      (click)="cancelarPedidos.emit()"
+      i18n
+    >
+      Cancelar pedidos
+    </button>
+  </div>
+}

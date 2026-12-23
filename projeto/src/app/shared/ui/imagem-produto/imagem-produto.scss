@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--cor-primaria-clara);
+}
+
+:host([data-formato='miniatura']) {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--raio-medio);
+}
+
+// Fora do fluxo, para o tamanho da foto não alterar a proporção do formato.
+img,
+div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+img {
+  object-fit: cover;
+}
+
+div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-primaria-texto);
+}
+
+:host([data-formato='miniatura']) mat-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+}

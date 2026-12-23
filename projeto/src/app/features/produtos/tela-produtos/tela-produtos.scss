@@ -1,0 +1,59 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+app-chips-filtro {
+  margin-bottom: var(--espaco-16);
+}
+
+// minmax(0, ...) mantém as colunas iguais, qualquer que seja o conteúdo.
+.grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espaco-16);
+}
+
+// Grade no item: o cartão do produto ocupa a altura da linha.
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cartao-carregando {
+  overflow: hidden;
+}
+
+.imagem {
+  aspect-ratio: 4 / 3;
+}
+
+.linhas {
+  padding: var(--espaco-14) var(--espaco-16);
+}
+
+// Recorta a tabela nos cantos arredondados do cartão.
+.com-tabela {
+  overflow: hidden;
+}
+
+// O elemento e a classe superam o padding global do corpo dos cartões: a tabela encosta nas
+// bordas, como no mockup.
+mat-card mat-card-content.sem-recuo {
+  padding: 0;
+}
+
+mat-paginator {
+  margin-top: var(--espaco-16);
+}
+
+.reposicao {
+  margin-top: var(--espaco-16);
+}
+
+@media (max-width: bp.$bp-tablet) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

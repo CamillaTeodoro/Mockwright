@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+
+:host {
+  // flow-root impede que a margem negativa da lista desloque o componente.
+  display: flow-root;
+}
+
+// Margens nos chips (8px entre eles e entre linhas), compensadas em cima e embaixo.
+:host mat-chip-listbox {
+  margin: calc(-1 * var(--espaco-4)) 0;
+}
+
+:host mat-chip-listbox mat-chip-option {
+  // O Material não desenha borda no chip selecionado por padrão.
+  @include mat.chips-overrides(
+    (
+      flat-selected-outline-width: 1px,
+    )
+  );
+
+  margin: var(--espaco-4) 0 var(--espaco-4) var(--espaco-8);
+}
+
+// O botão interno do chip recorta o próprio contorno: o foco é desenhado no chip.
+:host mat-chip-listbox mat-chip-option:has(:focus-visible) {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+  border-radius: var(--raio-pilula);
+}

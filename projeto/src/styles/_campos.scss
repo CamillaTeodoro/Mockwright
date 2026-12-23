@@ -1,0 +1,234 @@
+// mat-form-field (appearance outline, sem mat-label), campo de busca, select, calendário,
+// caixa, rádio e interruptor.
+@use '@angular/material' as mat;
+
+@mixin estilos {
+  html {
+    @include mat.form-field-overrides(
+      (
+        container-height: 36px,
+        container-vertical-padding: var(--espaco-8),
+        container-text-size: var(--fonte-tamanho-14),
+        container-text-line-height: 20px,
+        outlined-container-shape: var(--raio-pequeno),
+        outlined-outline-width: 1px,
+        outlined-focus-outline-width: 1px,
+        outlined-outline-color: var(--cor-borda),
+        outlined-hover-outline-color: var(--cor-borda),
+        outlined-focus-outline-color: var(--cor-primaria-texto),
+        outlined-disabled-outline-color: var(--cor-borda),
+        outlined-error-outline-color: var(--cor-erro),
+        outlined-error-hover-outline-color: var(--cor-erro),
+        outlined-error-focus-outline-color: var(--cor-erro),
+        outlined-input-text-color: var(--cor-texto),
+        outlined-disabled-input-text-color: var(--cor-texto),
+        outlined-input-text-placeholder-color: var(--cor-texto-suave),
+        disabled-input-text-placeholder-color: var(--cor-texto-suave),
+        outlined-caret-color: var(--cor-texto),
+        outlined-error-caret-color: var(--cor-texto),
+        leading-icon-color: var(--cor-texto-suave),
+        disabled-leading-icon-color: var(--cor-texto-suave),
+        trailing-icon-color: var(--cor-texto-suave),
+        disabled-trailing-icon-color: var(--cor-texto-suave),
+        error-trailing-icon-color: var(--cor-texto-suave),
+        enabled-select-arrow-color: var(--cor-texto),
+        focus-select-arrow-color: var(--cor-texto),
+        disabled-select-arrow-color: var(--cor-texto),
+        select-option-text-color: var(--cor-texto),
+        subscript-text-size: var(--fonte-tamanho-12),
+        error-text-color: var(--cor-erro-texto),
+      )
+    );
+    @include mat.select-overrides(
+      (
+        panel-background-color: var(--cor-superficie),
+        enabled-trigger-text-color: var(--cor-texto),
+        disabled-trigger-text-color: var(--cor-texto),
+        placeholder-text-color: var(--cor-texto-suave),
+        enabled-arrow-color: var(--cor-texto),
+        focused-arrow-color: var(--cor-texto),
+        disabled-arrow-color: var(--cor-texto),
+        invalid-arrow-color: var(--cor-texto),
+        container-elevation-shadow: none,
+      )
+    );
+    @include mat.datepicker-overrides(
+      (
+        calendar-container-background-color: var(--cor-superficie),
+        calendar-container-text-color: var(--cor-texto),
+        calendar-container-shape: var(--raio),
+        calendar-body-label-text-color: var(--cor-texto-suave),
+        calendar-header-text-color: var(--cor-texto-suave),
+        calendar-header-divider-color: var(--cor-borda),
+        calendar-period-button-text-color: var(--cor-texto),
+        calendar-period-button-icon-color: var(--cor-texto),
+        calendar-navigation-button-icon-color: var(--cor-texto),
+        calendar-date-text-color: var(--cor-texto),
+        calendar-date-disabled-state-text-color: var(--cor-texto-suave),
+        calendar-date-outline-color: transparent,
+        calendar-date-hover-state-background-color: var(--cor-superficie-suave),
+        calendar-date-focus-state-background-color: var(--cor-superficie-suave),
+        calendar-date-selected-state-background-color: var(--cor-primaria),
+        calendar-date-selected-state-text-color: var(--cor-texto-sobre-primaria),
+        calendar-date-selected-disabled-state-background-color: var(--cor-primaria),
+        calendar-date-today-outline-color: var(--cor-primaria-texto),
+        calendar-date-today-disabled-state-outline-color: var(--cor-borda),
+        calendar-date-today-selected-state-outline-color: var(--cor-texto-sobre-primaria),
+        calendar-date-preview-state-outline-color: var(--cor-borda),
+        calendar-date-in-range-state-background-color: var(--cor-primaria-clara),
+        calendar-date-in-comparison-range-state-background-color: var(--cor-primaria-clara),
+        calendar-date-in-overlap-range-state-background-color: var(--cor-primaria-clara),
+        calendar-date-in-overlap-range-selected-state-background-color: var(--cor-primaria-clara),
+        toggle-icon-color: var(--cor-texto-suave),
+        toggle-active-state-icon-color: var(--cor-primaria-texto),
+      )
+    );
+    @include mat.checkbox-overrides(
+      (
+        label-text-color: var(--cor-texto),
+        disabled-label-color: var(--cor-texto),
+        selected-icon-color: var(--cor-marcado),
+        selected-hover-icon-color: var(--cor-marcado),
+        selected-focus-icon-color: var(--cor-marcado),
+        selected-pressed-icon-color: var(--cor-marcado),
+        selected-checkmark-color: var(--cor-marcado-sinal),
+        unselected-icon-color: var(--cor-borda),
+        unselected-hover-icon-color: var(--cor-borda),
+        unselected-focus-icon-color: var(--cor-borda),
+        disabled-selected-icon-color: var(--cor-marcado),
+        disabled-unselected-icon-color: var(--cor-borda),
+        disabled-selected-checkmark-color: var(--cor-marcado-sinal),
+      )
+    );
+    @include mat.radio-overrides(
+      (
+        label-text-color: var(--cor-texto),
+        disabled-label-color: var(--cor-texto),
+        selected-icon-color: var(--cor-marcado),
+        selected-hover-icon-color: var(--cor-marcado),
+        selected-focus-icon-color: var(--cor-marcado),
+        selected-pressed-icon-color: var(--cor-marcado),
+        unselected-icon-color: var(--cor-borda),
+        unselected-hover-icon-color: var(--cor-borda),
+        unselected-focus-icon-color: var(--cor-borda),
+        unselected-pressed-icon-color: var(--cor-borda),
+        disabled-selected-icon-color: var(--cor-marcado),
+        disabled-unselected-icon-color: var(--cor-borda),
+        disabled-selected-icon-opacity: 1,
+        disabled-unselected-icon-opacity: 1,
+        // O Material fixa a opacidade da camada de estado do rádio: sem cor, ela não aparece.
+        ripple-color: transparent,
+        checked-ripple-color: transparent,
+      )
+    );
+
+    $trilho: (
+      selected-track-color: var(--cor-marcado),
+      selected-hover-track-color: var(--cor-marcado),
+      selected-focus-track-color: var(--cor-marcado),
+      selected-pressed-track-color: var(--cor-marcado),
+      disabled-selected-track-color: var(--cor-marcado),
+      selected-handle-color: var(--cor-marcado-sinal),
+      selected-hover-handle-color: var(--cor-marcado-sinal),
+      selected-focus-handle-color: var(--cor-marcado-sinal),
+      selected-pressed-handle-color: var(--cor-marcado-sinal),
+      disabled-selected-handle-color: var(--cor-marcado-sinal),
+      unselected-track-color: var(--cor-borda),
+      unselected-hover-track-color: var(--cor-borda),
+      unselected-focus-track-color: var(--cor-borda),
+      unselected-pressed-track-color: var(--cor-borda),
+      disabled-unselected-track-color: var(--cor-borda),
+      unselected-handle-color: var(--cor-texto-sobre-primaria),
+      unselected-hover-handle-color: var(--cor-texto-sobre-primaria),
+      unselected-focus-handle-color: var(--cor-texto-sobre-primaria),
+      unselected-pressed-handle-color: var(--cor-texto-sobre-primaria),
+      disabled-unselected-handle-color: var(--cor-texto-sobre-primaria),
+      track-outline-color: transparent,
+      track-outline-width: 0,
+      selected-track-outline-color: transparent,
+      disabled-unselected-track-outline-color: transparent,
+      disabled-unselected-track-outline-width: 0,
+      label-text-color: var(--cor-texto),
+      disabled-label-text-color: var(--cor-texto),
+      disabled-selected-handle-opacity: 1,
+      disabled-unselected-handle-opacity: 1,
+      disabled-track-opacity: 1,
+      handle-elevation-shadow: none,
+      disabled-handle-elevation-shadow: none,
+      track-width: 38px,
+      track-height: 22px,
+      handle-width: 16px,
+      handle-height: 16px,
+      with-icon-handle-size: 16px,
+      unselected-handle-size: 16px,
+      selected-handle-size: 16px,
+      pressed-handle-size: 16px,
+      unselected-handle-horizontal-margin: 0 3px,
+      selected-handle-horizontal-margin: 0 -3px,
+      unselected-pressed-handle-horizontal-margin: 0 3px,
+      selected-pressed-handle-horizontal-margin: 0 -3px,
+      unselected-with-icon-handle-horizontal-margin: 0 3px,
+      selected-with-icon-handle-horizontal-margin: 0 -3px,
+    );
+    @include mat.slide-toggle-overrides($trilho);
+  }
+
+  mat-form-field {
+    border-radius: var(--raio-pequeno);
+  }
+
+  mat-form-field:focus-within {
+    outline: 2px solid var(--cor-primaria-clara);
+  }
+
+  // O Material não tem token para a cor da ajuda: sem isto ela sai na cor do texto.
+  mat-hint {
+    color: var(--cor-texto-suave);
+  }
+
+  // A seta do select tem 24px de altura: sem reduzir o respiro, o campo passaria dos 36px.
+  mat-form-field:has(mat-select) {
+    @include mat.form-field-overrides(
+      (
+        container-vertical-padding: var(--espaco-6),
+      )
+    );
+  }
+
+  // Campo de busca em pílula. O Material usa o raio do contorno também como recuo lateral do
+  // texto; com raio de pílula o campo perdia quase toda a área de digitação. Por isso o
+  // contorno do Material fica transparente, com raio pequeno (recuo de 16px, o mínimo do Material), e a borda em
+  // pílula é desenhada no próprio elemento, por sombra interna (não altera a altura de 36px).
+  mat-form-field.campo-busca {
+    @include mat.form-field-overrides(
+      (
+        outlined-container-shape: var(--raio-pequeno),
+        outlined-outline-color: transparent,
+        outlined-hover-outline-color: transparent,
+        outlined-focus-outline-color: transparent,
+        outlined-disabled-outline-color: transparent,
+      )
+    );
+
+    border-radius: var(--raio-pilula);
+    background-color: var(--cor-fundo);
+    box-shadow: inset 0 0 0 1px var(--cor-borda);
+  }
+
+  mat-form-field.campo-busca:focus-within {
+    box-shadow: inset 0 0 0 1px var(--cor-primaria-texto);
+  }
+
+  mat-form-field:has(:disabled, [aria-disabled='true']),
+  mat-checkbox:has(input:disabled),
+  mat-radio-button:has(input:disabled),
+  mat-slide-toggle:has(button:disabled) {
+    opacity: 0.45;
+  }
+
+  // Borda do calendário (o elemento do componente envolve o painel).
+  mat-datepicker-content {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+  }
+}

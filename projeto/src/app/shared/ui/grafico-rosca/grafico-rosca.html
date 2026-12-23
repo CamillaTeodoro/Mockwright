@@ -1,0 +1,24 @@
+@if (fatias().length === 0) {
+  <app-mensagem-estado tipo="vazio" mensagem="Sem dados para o período" i18n-mensagem />
+} @else {
+  <div class="rosca">
+    <div
+      echarts
+      class="grafico"
+      role="img"
+      [attr.aria-label]="descricao()"
+      [options]="opcoes()"
+      [initOpts]="initOpts"
+    ></div>
+
+    <ul class="legenda">
+      @for (item of legenda(); track $index) {
+        <li>
+          <span class="quadrado" [class]="item.cor" aria-hidden="true"></span>
+          <span class="rotulo">{{ item.rotulo }}</span>
+          <b>{{ item.percentual }}</b>
+        </li>
+      }
+    </ul>
+  </div>
+}

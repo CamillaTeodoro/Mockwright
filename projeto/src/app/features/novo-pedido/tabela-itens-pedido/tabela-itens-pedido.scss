@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  // Dentro de grade ou flex, quem rola é o contêiner da tabela, sem alargar a tela.
+  min-width: 0;
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+
+.produto {
+  display: block;
+  max-width: 280px;
+}
+
+.num {
+  white-space: nowrap;
+}
+
+// O "text-align: left" global do cabeçalho vence a classe num.
+th[mat-header-cell].num:nth-child(n) {
+  text-align: right;
+}
+
+mat-form-field {
+  width: 70px;
+  text-align: right;
+}
+
+// O Material fixa 16px de cada lado do campo; o respiro do mockup é de 8px. Sem o recuo,
+// sobrariam 38px e três dígitos ficariam cortados ao lado das setas.
+input {
+  width: calc(100% + 2 * var(--espaco-8));
+  margin: 0 calc(-1 * var(--espaco-8));
+  text-align: right;
+}
+
+// A mensagem usa os 70px do campo e quebra linha dentro deles.
+mat-error {
+  margin: 0 calc(-1 * var(--espaco-16));
+  white-space: normal;
+}
+
+td[mat-footer-cell] {
+  padding: var(--espaco-12) var(--espaco-18);
+  border-bottom: 0;
+  color: var(--cor-texto);
+  font-weight: var(--fonte-peso-forte);
+}

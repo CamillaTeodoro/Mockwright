@@ -1,0 +1,61 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espaco-16);
+  margin-bottom: var(--espaco-20);
+}
+
+mat-toolbar {
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: transparent,
+      container-text-color: var(--cor-texto),
+      standard-height: auto,
+      mobile-height: auto,
+      title-text-font: var(--fonte-familia),
+      title-text-size: var(--fonte-tamanho-base),
+      title-text-line-height: normal,
+      title-text-weight: var(--fonte-peso-normal),
+      title-text-tracking: normal,
+    )
+  );
+
+  flex-direction: column;
+  align-items: flex-start;
+  width: auto;
+  min-width: 0;
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+nav {
+  margin-bottom: var(--espaco-6);
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-tamanho-12);
+}
+
+mat-toolbar h1 {
+  font-size: var(--fonte-tamanho-22);
+  font-weight: var(--fonte-peso-forte);
+}
+
+p {
+  margin-top: var(--espaco-2);
+  color: var(--cor-texto-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espaco-8);
+  margin-left: auto;
+
+  &:empty {
+    display: none;
+  }
+}

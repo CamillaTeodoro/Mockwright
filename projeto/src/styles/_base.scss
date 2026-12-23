@@ -1,0 +1,76 @@
+@mixin estilos {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    height: 100%;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-familia);
+    font-size: var(--fonte-tamanho-base);
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: var(--cor-primaria-texto);
+  }
+
+  // Foco (regra global). O prefixo e a repetição só elevam a especificidade acima
+  // dos "outline: none" dos componentes do Material.
+  html body :focus-visible:focus-visible {
+    outline: 2px solid var(--cor-foco);
+    outline-offset: 2px;
+  }
+
+  // Campos usam apenas o foco do mat-form-field (ver _campos.scss).
+  html body mat-form-field input:focus-visible:focus-visible,
+  html body mat-form-field textarea:focus-visible:focus-visible,
+  html body mat-form-field mat-select:focus-visible:focus-visible {
+    outline: none;
+  }
+
+  // Caixa, rádio e interruptor: o input nativo é invisível.
+  html body mat-checkbox input:focus-visible:focus-visible,
+  html body mat-radio-button input:focus-visible:focus-visible,
+  html body mat-slide-toggle button:focus-visible:focus-visible {
+    outline: none;
+  }
+
+  html body mat-checkbox:has(:focus-visible),
+  html body mat-radio-button:has(:focus-visible),
+  html body mat-slide-toggle:has(:focus-visible) {
+    outline: 2px solid var(--cor-foco);
+    outline-offset: 2px;
+  }
+
+  // Superfícies escuras. Menu lateral, faixa de destaque e player redefinem
+  // --cor-foco no próprio :host.
+  mat-snack-bar-container {
+    --cor-foco: var(--cor-foco-sobre-escuro);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,99 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.area {
+  position: relative;
+  padding: var(--espaco-22);
+  border: 2px dashed var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: var(--cor-superficie-suave);
+  color: var(--cor-texto-suave);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.selecionar {
+  @include mat.button-overrides(
+    (
+      text-container-height: auto,
+      text-horizontal-padding: 0,
+      text-label-text-size: var(--fonte-tamanho-14),
+      text-label-text-weight: var(--fonte-peso-normal),
+    )
+  );
+
+  min-width: 0;
+  vertical-align: baseline;
+  text-decoration: underline;
+}
+
+.ajuda {
+  font-size: var(--fonte-tamanho-12);
+}
+
+.arquivo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-8);
+
+  mat-icon,
+  button {
+    flex: none;
+  }
+}
+
+.nome {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--cor-texto);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tamanho {
+  flex: none;
+}
+
+.arrastando {
+  border-color: var(--cor-primaria-texto);
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-texto);
+
+  // Sobre a primária clara todo texto usa a cor de texto, inclusive o link.
+  .selecionar {
+    @include mat.button-overrides(
+      (
+        text-label-text-color: var(--cor-texto),
+      )
+    );
+  }
+}
+
+.desabilitada {
+  opacity: 0.45;
+
+  // A área já está esmaecida: sem isto os botões ficariam com a opacidade aplicada duas vezes.
+  button:disabled {
+    opacity: 1;
+  }
+}
+
+.campo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+.erro {
+  margin-top: var(--espaco-4);
+  color: var(--cor-erro-texto);
+  font-size: var(--fonte-tamanho-12);
+}

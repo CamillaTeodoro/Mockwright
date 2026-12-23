@@ -1,0 +1,73 @@
+// Ocupa toda a altura da célula da grade: o corpo cresce e o rodapé fica embaixo.
+:host,
+article,
+mat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+:host {
+  height: 100%;
+  min-width: 0;
+}
+
+article,
+mat-card {
+  flex: 1;
+}
+
+mat-card {
+  overflow: hidden;
+  color: var(--cor-texto);
+}
+
+.topo {
+  position: relative;
+}
+
+app-etiqueta {
+  position: absolute;
+  top: var(--espaco-10);
+  left: var(--espaco-10);
+}
+
+// O elemento e a classe superam o padding global do corpo dos cartões.
+mat-card mat-card-content.corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-6);
+  padding: var(--espaco-14) var(--espaco-16);
+  font-size: var(--fonte-tamanho-14);
+}
+
+.origem {
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-tamanho-12);
+}
+
+h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: var(--fonte-tamanho-14);
+  font-weight: var(--fonte-peso-forte);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.preco {
+  margin-top: var(--espaco-4);
+  font-size: var(--fonte-tamanho-18);
+  font-weight: var(--fonte-peso-forte);
+}
+
+// Grade, e não flex: a borda do botão secundário não desiguala as metades.
+mat-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espaco-8);
+  padding: var(--espaco-12) var(--espaco-16);
+  border-top: 1px solid var(--cor-borda);
+}

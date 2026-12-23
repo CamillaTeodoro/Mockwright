@@ -1,0 +1,27 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-10);
+}
+
+.texto {
+  min-width: 0;
+}
+
+.nome,
+.sku {
+  display: block;
+  white-space: nowrap;
+}
+
+.nome {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cor-texto);
+}
+
+.sku {
+  font-size: var(--fonte-tamanho-12);
+  color: var(--cor-texto-suave);
+}

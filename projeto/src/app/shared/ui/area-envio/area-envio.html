@@ -1,0 +1,60 @@
+<div
+  #area
+  class="area"
+  role="group"
+  [attr.aria-label]="rotuloAcessivel()"
+  [class.arrastando]="arrastando()"
+  [class.desabilitada]="desabilitado()"
+  (dragenter)="arrastar($event)"
+  (dragover)="arrastar($event)"
+  (dragleave)="sair($event, area)"
+  (drop)="soltar($event)"
+>
+  @if (arquivo(); as escolhido) {
+    <div class="arquivo">
+      <mat-icon aria-hidden="true">description</mat-icon>
+      <span class="nome">{{ escolhido.name }}</span>
+      <span class="tamanho">{{ tamanho() }}</span>
+      <button
+        #botaoExcluir
+        mat-icon-button
+        type="button"
+        aria-label="Remover arquivo"
+        i18n-aria-label
+        [disabled]="desabilitado()"
+        (click)="remover()"
+      >
+        <mat-icon aria-hidden="true">close</mat-icon>
+      </button>
+    </div>
+  } @else {
+    <p class="convite">
+      {{ textoArrastar() }}
+      <button
+        #selecionar
+        mat-button
+        type="button"
+        class="selecionar"
+        [disabled]="desabilitado()"
+        (click)="campo.click()"
+        i18n
+      >
+        selecione um arquivo
+      </button>
+    </p>
+    <p class="ajuda">{{ textoAjuda() }}</p>
+  }
+  <input
+    #campo
+    class="campo"
+    type="file"
+    tabindex="-1"
+    aria-hidden="true"
+    [accept]="accept()"
+    [disabled]="desabilitado()"
+    (change)="escolher(campo)"
+  />
+</div>
+@if (mensagemErro(); as mensagem) {
+  <p class="erro" role="alert">{{ mensagem }}</p>
+}

@@ -1,0 +1,85 @@
+:host {
+  display: block;
+}
+
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--espaco-16) 0;
+  background-color: var(--cor-fundo);
+}
+
+mat-card {
+  width: min(400px, 92vw);
+  color: var(--cor-texto);
+}
+
+// O elemento e a classe superam o padding global do corpo dos cartões.
+mat-card mat-card-content.conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+  padding: var(--espaco-28);
+  font-size: var(--fonte-tamanho-14);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-10);
+  font-size: var(--fonte-tamanho-17);
+  font-weight: var(--fonte-peso-forte);
+}
+
+h1 {
+  font-size: var(--fonte-tamanho-22);
+  font-weight: var(--fonte-peso-forte);
+}
+
+.subtitulo {
+  color: var(--cor-texto-suave);
+}
+
+form,
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+form {
+  gap: var(--espaco-16);
+}
+
+.campo {
+  gap: var(--espaco-6);
+}
+
+label {
+  align-self: flex-start;
+  font-size: var(--fonte-tamanho-13);
+  font-weight: var(--fonte-peso-medio);
+}
+
+.obrigatorio,
+.erro {
+  color: var(--cor-erro-texto);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.campo-senha button {
+  margin-right: var(--espaco-2);
+
+  // O campo desabilitado já aplica a opacidade: sem isto ela se somaria no botão.
+  &:disabled {
+    opacity: 1;
+  }
+}
+
+button[type='submit'] {
+  width: 100%;
+}

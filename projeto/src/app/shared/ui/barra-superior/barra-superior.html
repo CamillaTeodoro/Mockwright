@@ -1,0 +1,40 @@
+<header>
+  <mat-toolbar>
+    <form role="search" (submit)="enviarBusca($event, campo)">
+      <mat-form-field class="campo-busca">
+        <mat-icon matIconPrefix>search</mat-icon>
+        <input
+          #campo
+          matInput
+          type="search"
+          placeholder="Buscar pedido, produto ou cliente"
+          i18n-placeholder
+          aria-label="Buscar"
+          i18n-aria-label
+        />
+      </mat-form-field>
+    </form>
+  </mat-toolbar>
+
+  <!-- Fora da barra: dentro dela o Material recolore os botões. -->
+  <div class="acoes">
+    <button
+      mat-icon-button
+      type="button"
+      aria-label="Notificações"
+      i18n-aria-label
+      (click)="notificacoes.emit()"
+    >
+      <mat-icon>notifications</mat-icon>
+    </button>
+    <button
+      mat-icon-button
+      type="button"
+      [attr.aria-label]="rotuloTema()"
+      (click)="alternarTema.emit()"
+    >
+      <mat-icon>{{ iconeTema() }}</mat-icon>
+    </button>
+    <app-menu-usuario [nome]="usuario().nome" [cargo]="usuario().cargo" (sair)="sair.emit()" />
+  </div>
+</header>

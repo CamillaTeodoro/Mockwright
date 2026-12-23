@@ -1,0 +1,62 @@
+<form class="formulario" [formGroup]="formulario" (ngSubmit)="adicionar()">
+  <h2 mat-dialog-title i18n>Adicionar item</h2>
+
+  <mat-dialog-content>
+    <div class="campo">
+      <label [id]="idRotuloProduto" [for]="idProduto">
+        <ng-container i18n>Produto</ng-container>&ngsp;
+        <span class="obrigatorio" aria-hidden="true">*</span>
+      </label>
+      <mat-form-field>
+        <mat-select
+          formControlName="produto"
+          [id]="idProduto"
+          [aria-labelledby]="idRotuloProduto"
+          placeholder="Selecione um produto"
+          i18n-placeholder
+        >
+          @for (produto of produtos; track produto.sku) {
+            <mat-option [value]="produto" i18n>
+              {{ produto.nome }} — {{ produto.preco | currency: 'BRL' }}
+            </mat-option>
+          } @empty {
+            <mat-option disabled i18n>Nenhum produto disponível</mat-option>
+          }
+        </mat-select>
+        <mat-error i18n>Selecione um produto.</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="campo">
+      <label [for]="idQuantidade">
+        <ng-container i18n>Quantidade</ng-container>&ngsp;
+        <span class="obrigatorio" aria-hidden="true">*</span>
+      </label>
+      <mat-form-field>
+        <input
+          matInput
+          type="number"
+          min="1"
+          step="1"
+          formControlName="quantidade"
+          [id]="idQuantidade"
+        />
+        <mat-error i18n>Informe um número inteiro maior que zero.</mat-error>
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="rodape" align="end">
+    <!-- O mousedown não tira o foco do campo: a mensagem de erro não desloca o botão no clique. -->
+    <button
+      mat-stroked-button
+      type="button"
+      [mat-dialog-close]="null"
+      (mousedown)="$event.preventDefault()"
+      i18n
+    >
+      Voltar
+    </button>
+    <button mat-flat-button type="submit" i18n>Adicionar</button>
+  </mat-dialog-actions>
+</form>

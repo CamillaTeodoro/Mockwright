@@ -1,0 +1,46 @@
+@use '@angular/material' as mat;
+
+:host {
+  @include mat.dialog-overrides(
+    (
+      headline-padding: var(--espaco-6) var(--espaco-22) var(--espaco-12),
+      with-actions-content-padding: var(--espaco-22),
+      actions-padding: var(--espaco-14) var(--espaco-22),
+    )
+  );
+}
+
+.formulario {
+  display: contents;
+}
+
+mat-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-16);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);
+}
+
+label {
+  align-self: flex-start;
+  color: var(--cor-texto);
+  font-size: var(--fonte-tamanho-13);
+  font-weight: var(--fonte-peso-medio);
+}
+
+.obrigatorio {
+  color: var(--cor-erro-texto);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.rodape {
+  border-top: 1px solid var(--cor-borda);
+}

@@ -1,0 +1,128 @@
+<app-cabecalho-pagina i18n-titulo titulo="Produtos" [subtitulo]="subtitulo()" [trilha]="trilha">
+  <app-seletor-segmentado
+    acoes
+    i18n-rotuloAcessivel
+    rotuloAcessivel="Modo de exibição"
+    [opcoes]="opcoesVisao"
+    [valor]="visao()"
+    (valorChange)="trocarVisao($event)"
+  />
+  <button acoes mat-flat-button type="button" (click)="emBreve()" i18n>+ Cadastrar produto</button>
+</app-cabecalho-pagina>
+
+<app-chips-filtro
+  i18n-rotuloAcessivel
+  rotuloAcessivel="Filtrar por categoria"
+  [opcoes]="opcoesFiltro()"
+  [valor]="consulta().filtro"
+  (valorChange)="filtrar($event)"
+/>
+
+<div class="visao" [attr.aria-busy]="estado() === 'carregando' ? 'true' : null">
+  @if (estado() === 'carregando') {
+    @if (visao() === 'cartoes') {
+      <div class="grade">
+        @for (indice of esqueletos; track indice) {
+          <mat-card appearance="outlined" class="cartao-carregando">
+            <app-skeleton class="imagem" forma="bloco" altura="100%" />
+            <app-skeleton class="linhas" [quantidade]="3" />
+          </mat-card>
+        }
+      </div>
+    } @else {
+      <mat-card appearance="outlined">
+        <mat-card-content>
+          <app-skeleton [quantidade]="8" />
+        </mat-card-content>
+      </mat-card>
+    }
+  } @else if (estado() === 'erro') {
+    <mat-card appearance="outlined">
+      <app-mensagem-estado
+        tipo="erro"
+        i18n-mensagem
+        mensagem="Não foi possível carregar."
+        i18n-rotuloAcao
+        rotuloAcao="Tentar de novo"
+        (acao)="tentarProdutos()"
+      />
+    </mat-card>
+  } @else if (vazio()) {
+    <mat-card appearance="outlined">
+      <app-mensagem-estado
+        tipo="vazio"
+        i18n-mensagem
+        mensagem="Nenhum produto encontrado"
+        [rotuloAcao]="consulta().filtro === 'todos' ? null : rotuloLimpar"
+        (acao)="filtrar('todos')"
+      />
+    </mat-card>
+  } @else if (visao() === 'cartoes') {
+    <div class="grade" role="list" i18n-aria-label aria-label="Produtos">
+      @for (produto of produtos(); track produto.sku) {
+        <div class="item" role="listitem">
+          <app-cartao-produto [produto]="produto" (editar)="emBreve()" (repor)="emBreve()" />
+        </div>
+      }
+    </div>
+  } @else {
+    <mat-card appearance="outlined" class="com-tabela">
+      <mat-card-content class="sem-recuo">
+        <app-tabela-produtos [produtos]="produtos()" (editar)="emBreve()" (repor)="emBreve()" />
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
+
+@if (estado() !== 'erro' && !vazio()) {
+  <mat-paginator
+    showFirstLastButtons
+    [length]="total()"
+    [pageIndex]="consulta().pagina"
+    [pageSize]="consulta().tamanho"
+    [pageSizeOptions]="opcoesTamanho()"
+    [disabled]="estado() === 'carregando'"
+    (page)="paginar($event)"
+  />
+}
+
+<mat-card appearance="outlined" class="com-tabela reposicao">
+  <mat-card-header>
+    <h2 mat-card-title i18n>Produtos com reposição pendente</h2>
+    <div class="cartao-acoes">
+      <button
+        mat-flat-button
+        class="botao-destaque"
+        type="button"
+        [disabled]="semOrdemDeCompra()"
+        (click)="emBreve()"
+        i18n
+      >
+        Gerar ordem de compra
+      </button>
+    </div>
+  </mat-card-header>
+  <mat-card-content
+    [class.sem-recuo]="estadoReposicao() !== 'carregando'"
+    [attr.aria-busy]="estadoReposicao() === 'carregando' ? 'true' : null"
+  >
+    @switch (estadoReposicao()) {
+      @case ('carregando') {
+        <app-skeleton [quantidade]="3" />
+      }
+      @case ('erro') {
+        <app-mensagem-estado
+          tipo="erro"
+          i18n-mensagem
+          mensagem="Não foi possível carregar."
+          i18n-rotuloAcao
+          rotuloAcao="Tentar de novo"
+          (acao)="tentarReposicao()"
+        />
+      }
+      @case ('pronto') {
+        <app-tabela-reposicao [itens]="reposicao()" />
+      }
+    }
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,9 @@
+<mat-button-toggle-group
+  [attr.aria-label]="rotuloAcessivel()"
+  [value]="valor()"
+  (change)="valor.set($event.value)"
+>
+  @for (opcao of opcoes(); track opcao.valor) {
+    <mat-button-toggle [value]="opcao.valor">{{ opcao.rotulo }}</mat-button-toggle>
+  }
+</mat-button-toggle-group>

@@ -1,0 +1,41 @@
+<article [attr.aria-label]="produto().nome">
+  <mat-card appearance="outlined">
+    <div class="topo">
+      <app-imagem-produto [url]="produto().imagemUrl" [descricao]="descricaoImagem()" />
+      <app-etiqueta [tom]="situacao().tom" [texto]="situacao().rotulo" />
+    </div>
+
+    <mat-card-content class="corpo">
+      <p class="origem" i18n>{{ produto().categoria }} · SKU {{ produto().sku }}</p>
+      <h3>{{ produto().nome }}</h3>
+      <app-barra-estoque
+        [percentual]="produto().percentualEstoque"
+        [situacao]="produto().situacao"
+        [quantidade]="produto().estoque"
+      />
+      <p class="preco">{{ produto().preco | currency: 'BRL' }}</p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button
+        mat-stroked-button
+        type="button"
+        [attr.aria-label]="rotuloEditar()"
+        (click)="editar.emit(produto())"
+        i18n
+      >
+        Editar
+      </button>
+      <button
+        mat-flat-button
+        type="button"
+        [attr.aria-label]="rotuloRepor()"
+        [disabled]="!produto().podeRepor"
+        (click)="repor.emit(produto())"
+        i18n
+      >
+        Repor
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</article>

@@ -1,0 +1,141 @@
+<app-cabecalho-pagina i18n-titulo titulo="Painel" [subtitulo]="subtitulo">
+  <button acoes mat-stroked-button type="button" (click)="exportar()" i18n>
+    Exportar relatório
+  </button>
+  <a acoes mat-flat-button routerLink="/pedidos/novo" i18n>+ Novo pedido</a>
+</app-cabecalho-pagina>
+
+<div class="conteudo" [attr.aria-busy]="estado() === 'carregando'">
+  @switch (estado()) {
+    @case ('carregando') {
+      <div class="indicadores">
+        @for (indice of indicadoresCarregando; track indice) {
+          <mat-card appearance="outlined" class="indicador-carregando">
+            <app-skeleton largura="120px" />
+            <app-skeleton forma="bloco" altura="32px" />
+            <app-skeleton largura="160px" />
+          </mat-card>
+        }
+      </div>
+      @for (
+        linha of [
+          [titulosCartoes.faturamento, titulosCartoes.situacao],
+          [titulosCartoes.ultimos, titulosCartoes.categorias],
+        ];
+        track $index
+      ) {
+        <div class="linha">
+          @for (titulo of linha; track titulo) {
+            <mat-card appearance="outlined">
+              <mat-card-header>
+                <h2 mat-card-title>{{ titulo }}</h2>
+              </mat-card-header>
+              <mat-card-content>
+                <app-skeleton forma="bloco" altura="200px" />
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      }
+    }
+    @case ('erro') {
+      <mat-card appearance="outlined">
+        <app-mensagem-estado
+          tipo="erro"
+          i18n-mensagem
+          mensagem="Não foi possível carregar."
+          i18n-rotuloAcao
+          rotuloAcao="Tentar de novo"
+          (acao)="carregar()"
+        />
+      </mat-card>
+    }
+    @case ('pronto') {
+      @let painel = dados();
+      @let grafico = faturamento();
+      @if (painel.indicadores.length) {
+        <div class="indicadores">
+          @for (indicador of painel.indicadores; track indicador.chave) {
+            <app-indicador
+              [rotulo]="indicador.rotulo"
+              [valor]="indicador.valor"
+              [icone]="indicador.icone"
+              [tom]="indicador.tom"
+              [variacaoTexto]="indicador.variacaoTexto"
+              [variacaoDirecao]="indicador.variacaoDirecao"
+              [variacaoAvaliacao]="indicador.variacaoAvaliacao"
+              [variacaoComplemento]="indicador.variacaoComplemento"
+            />
+          }
+        </div>
+      }
+
+      <div class="linha">
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <h2 mat-card-title>{{ titulosCartoes.faturamento }}</h2>
+            <div class="cartao-acoes">
+              <app-seletor-segmentado
+                i18n-rotuloAcessivel
+                rotuloAcessivel="Período do gráfico"
+                [opcoes]="opcoesPeriodo"
+                [(valor)]="periodo"
+              />
+            </div>
+          </mat-card-header>
+          <mat-card-content>
+            <app-grafico-linhas
+              [categorias]="grafico.categorias"
+              [serieAtual]="grafico.atual"
+              [serieAnterior]="grafico.anterior"
+              [descricao]="grafico.descricao"
+            />
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <h2 mat-card-title>{{ titulosCartoes.situacao }}</h2>
+          </mat-card-header>
+          <mat-card-content>
+            <app-grafico-rosca
+              i18n-rotuloTotal
+              rotuloTotal="pedidos"
+              i18n-descricao
+              descricao="Gráfico de rosca: pedidos por situação"
+              [fatias]="rosca().fatias"
+              [total]="rosca().total"
+            />
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="linha">
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <h2 mat-card-title>{{ titulosCartoes.ultimos }}</h2>
+            <div class="cartao-acoes">
+              <a mat-button routerLink="/pedidos" i18n>Ver todos</a>
+            </div>
+          </mat-card-header>
+          <mat-card-content class="sem-recuo">
+            <app-tabela-ultimos-pedidos [pedidos]="painel.ultimosPedidos" />
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card appearance="outlined">
+          <mat-card-header>
+            <h2 mat-card-title>{{ titulosCartoes.categorias }}</h2>
+          </mat-card-header>
+          <mat-card-content>
+            <app-grafico-barras
+              i18n-descricao
+              descricao="Gráfico de barras: vendas por categoria"
+              [dados]="painel.vendasPorCategoria"
+            />
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }
+  }
+</div>

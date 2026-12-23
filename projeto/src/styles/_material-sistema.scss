@@ -1,0 +1,165 @@
+// Tema base do Angular Material: todas as variáveis de sistema (--mat-sys-*) de cor,
+// tipografia, elevação e camada de estado são substituídas por tokens do projeto.
+@use 'sass:list';
+@use '@angular/material' as mat;
+
+$cores: (
+  primary: var(--cor-primaria),
+  on-primary: var(--cor-texto-sobre-primaria),
+  primary-container: var(--cor-primaria-clara),
+  on-primary-container: var(--cor-texto),
+  primary-fixed: var(--cor-primaria-clara),
+  primary-fixed-dim: var(--cor-primaria-clara),
+  on-primary-fixed: var(--cor-texto),
+  on-primary-fixed-variant: var(--cor-texto),
+  inverse-primary: var(--cor-destaque),
+  secondary: var(--cor-primaria),
+  on-secondary: var(--cor-texto-sobre-primaria),
+  secondary-container: var(--cor-primaria-clara),
+  on-secondary-container: var(--cor-texto),
+  secondary-fixed: var(--cor-primaria-clara),
+  secondary-fixed-dim: var(--cor-primaria-clara),
+  on-secondary-fixed: var(--cor-texto),
+  on-secondary-fixed-variant: var(--cor-texto),
+  tertiary: var(--cor-destaque),
+  on-tertiary: var(--cor-texto-sobre-destaque),
+  tertiary-container: var(--cor-primaria-clara),
+  on-tertiary-container: var(--cor-texto),
+  tertiary-fixed: var(--cor-primaria-clara),
+  tertiary-fixed-dim: var(--cor-primaria-clara),
+  on-tertiary-fixed: var(--cor-texto),
+  on-tertiary-fixed-variant: var(--cor-texto),
+  error: var(--cor-erro),
+  on-error: var(--cor-texto-sobre-primaria),
+  error-container: var(--cor-erro-fundo),
+  on-error-container: var(--cor-erro-texto),
+  background: var(--cor-superficie),
+  on-background: var(--cor-texto),
+  surface: var(--cor-superficie),
+  on-surface: var(--cor-texto),
+  surface-variant: var(--cor-superficie-suave),
+  on-surface-variant: var(--cor-texto-suave),
+  surface-tint: var(--cor-primaria),
+  surface-bright: var(--cor-superficie),
+  surface-dim: var(--cor-fundo),
+  surface-container: var(--cor-superficie),
+  surface-container-high: var(--cor-superficie),
+  surface-container-highest: var(--cor-superficie),
+  surface-container-low: var(--cor-superficie),
+  surface-container-lowest: var(--cor-superficie),
+  inverse-surface: var(--cor-inversa-fundo),
+  inverse-on-surface: var(--cor-texto-sobre-primaria),
+  outline: var(--cor-borda),
+  outline-variant: var(--cor-borda),
+  scrim: var(--cor-sobreposicao),
+  shadow: transparent,
+  neutral10: var(--cor-texto),
+  neutral-variant20: var(--cor-texto),
+);
+
+// nome: (tamanho, peso)
+$textos: (
+  body-large: (
+    14,
+    normal,
+  ),
+  body-medium: (
+    14,
+    normal,
+  ),
+  body-small: (
+    12,
+    normal,
+  ),
+  label-large: (
+    14,
+    medio,
+  ),
+  label-medium: (
+    12,
+    medio,
+  ),
+  label-small: (
+    11,
+    medio,
+  ),
+  title-large: (
+    18,
+    forte,
+  ),
+  title-medium: (
+    16,
+    forte,
+  ),
+  title-small: (
+    14,
+    medio,
+  ),
+  headline-small: (
+    18,
+    forte,
+  ),
+  headline-medium: (
+    22,
+    forte,
+  ),
+  headline-large: (
+    26,
+    forte,
+  ),
+  display-small: (
+    26,
+    forte,
+  ),
+  display-medium: (
+    26,
+    forte,
+  ),
+  display-large: (
+    26,
+    forte,
+  ),
+);
+
+@mixin tema {
+  html {
+    @include mat.theme(
+      (
+        color: mat.$azure-palette,
+        typography: (
+          plain-family: var(--fonte-familia),
+          brand-family: var(--fonte-familia),
+        ),
+        density: 0,
+      )
+    );
+
+    @each $nome, $valor in $cores {
+      --mat-sys-#{$nome}: #{$valor};
+    }
+
+    @each $nome, $valor in $textos {
+      $tamanho: var(--fonte-tamanho-#{list.nth($valor, 1)});
+      $peso: var(--fonte-peso-#{list.nth($valor, 2)});
+
+      --mat-sys-#{$nome}: #{$peso} #{$tamanho} / 1.43 var(--fonte-familia);
+      --mat-sys-#{$nome}-font: var(--fonte-familia);
+      --mat-sys-#{$nome}-size: #{$tamanho};
+      --mat-sys-#{$nome}-weight: #{$peso};
+      --mat-sys-#{$nome}-line-height: 1.43;
+      --mat-sys-#{$nome}-tracking: 0;
+    }
+
+    --mat-sys-label-large-weight-prominent: var(--fonte-peso-forte);
+    --mat-sys-label-medium-weight-prominent: var(--fonte-peso-forte);
+
+    @for $nivel from 0 through 5 {
+      --mat-sys-level#{$nivel}: none;
+    }
+
+    --mat-sys-hover-state-layer-opacity: 0;
+    --mat-sys-focus-state-layer-opacity: 0;
+    --mat-sys-pressed-state-layer-opacity: 0;
+    --mat-sys-dragged-state-layer-opacity: 0;
+  }
+}

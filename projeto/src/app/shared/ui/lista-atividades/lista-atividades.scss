@@ -1,0 +1,73 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+
+  // Altura pelo conteúdo: títulos e detalhes quebram linha.
+  @include mat.list-overrides(
+    (
+      list-item-one-line-container-height: auto,
+    )
+  );
+}
+
+mat-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-14);
+  padding: 0;
+}
+
+mat-list-item {
+  padding: 0;
+}
+
+.atividade {
+  display: flex;
+  gap: var(--espaco-12);
+  line-height: normal;
+  letter-spacing: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ponto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  // Centrado na primeira linha do título.
+  margin-top: calc((1lh - 10px) / 2);
+  border-radius: var(--raio-pilula);
+
+  &[data-tom='sucesso'] {
+    background-color: var(--cor-sucesso);
+  }
+
+  &[data-tom='alerta'] {
+    background-color: var(--cor-destaque);
+  }
+
+  &[data-tom='erro'] {
+    background-color: var(--cor-erro);
+  }
+
+  &[data-tom='info'] {
+    background-color: var(--cor-info);
+  }
+}
+
+.texto {
+  min-width: 0;
+}
+
+.titulo {
+  display: block;
+  color: var(--cor-texto);
+  font-weight: var(--fonte-peso-forte);
+}
+
+.detalhe {
+  display: block;
+  color: var(--cor-texto-suave);
+  font-size: var(--fonte-tamanho-12);
+}

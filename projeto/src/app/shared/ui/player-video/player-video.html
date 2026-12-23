@@ -1,0 +1,30 @@
+@if (fase() === 'tocando') {
+  <video
+    #video
+    controls
+    playsinline
+    preload="metadata"
+    [src]="urlVideo()"
+    (error)="fase.set('falha')"
+  >
+    @if (urlLegenda(); as legenda) {
+      <track kind="subtitles" srclang="pt-BR" label="Português" i18n-label [src]="legenda" />
+    }
+  </video>
+} @else {
+  <img [src]="urlCapa()" [alt]="descricaoCapa()" />
+  @if (urlVideo() === null || fase() === 'falha') {
+    <p class="faixa" [attr.role]="fase() === 'falha' ? 'alert' : null" i18n>Vídeo indisponível</p>
+  } @else {
+    <button
+      mat-fab
+      type="button"
+      aria-label="Reproduzir vídeo"
+      i18n-aria-label
+      (click)="fase.set('tocando')"
+    >
+      <mat-icon aria-hidden="true">play_arrow</mat-icon>
+    </button>
+  }
+  <span class="duracao">{{ duracao() }}</span>
+}

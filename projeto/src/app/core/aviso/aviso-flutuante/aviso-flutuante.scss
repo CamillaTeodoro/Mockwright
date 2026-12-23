@@ -1,0 +1,54 @@
+@use 'breakpoints' as bp;
+
+// Sem encapsulamento: todo seletor parte de uma classe própria do aviso.
+// A repetição da classe só eleva a especificidade acima dos estilos do Material.
+mat-snack-bar-container.aviso-flutuante-painel.aviso-flutuante-painel {
+  margin: var(--espaco-24);
+
+  // Superfície do snackbar: sem a sombra, a largura mínima e o recuo do Material.
+  > div {
+    min-width: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  app-aviso-flutuante.aviso-flutuante {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-10);
+    padding: var(--espaco-12) var(--espaco-16);
+    overflow-wrap: anywhere;
+  }
+
+  .aviso-flutuante-icone {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 16px;
+  }
+
+  .aviso-flutuante-icone-sucesso {
+    color: var(--cor-sucesso-clara);
+  }
+
+  .aviso-flutuante-icone-erro {
+    color: var(--cor-destaque);
+  }
+
+  .aviso-flutuante-mensagem {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (max-width: bp.$bp-celular) {
+    width: calc(100vw - var(--espaco-16) - var(--espaco-16));
+    margin: var(--espaco-16);
+
+    > div {
+      width: 100%;
+      max-width: none;
+    }
+  }
+}

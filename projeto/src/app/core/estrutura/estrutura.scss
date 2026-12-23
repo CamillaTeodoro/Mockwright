@@ -1,0 +1,68 @@
+@use '@angular/material' as mat;
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+  min-height: 100dvh;
+  background-color: var(--cor-fundo);
+}
+
+// Fora da tela até receber o foco.
+.pular {
+  // O link fica sobre o menu lateral, que é escuro.
+  --cor-foco: var(--cor-foco-sobre-escuro);
+
+  position: absolute;
+  z-index: 10;
+  top: var(--espaco-8);
+  left: var(--espaco-8);
+  padding: var(--espaco-8) var(--espaco-14);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pequeno);
+  background-color: var(--cor-superficie);
+  font-weight: var(--fonte-peso-medio);
+  transform: translateY(calc(-100% - var(--espaco-16)));
+}
+
+.pular:focus {
+  transform: none;
+}
+
+mat-sidenav-container {
+  @include mat.sidenav-overrides(
+    (
+      container-background-color: var(--cor-primaria-escura),
+      container-text-color: var(--cor-texto-sobre-primaria),
+      container-divider-color: transparent,
+      container-shape: 0,
+      container-width: var(--largura-menu-lateral),
+      content-background-color: var(--cor-fundo),
+      content-text-color: var(--cor-texto),
+    )
+  );
+
+  // Altura da janela: o menu fica parado e só o conteúdo rola.
+  height: 100dvh;
+}
+
+mat-sidenav {
+  border: 0;
+}
+
+main {
+  display: block;
+  padding: var(--espaco-24) var(--espaco-28) var(--espaco-40);
+  background-color: var(--cor-fundo);
+}
+
+// Alvo do link de pular, não é interativo: sem contorno (que ficaria cortado).
+// O id vence a regra global de :focus-visible.
+#conteudo:focus-visible {
+  outline: none;
+}
+
+@media (max-width: bp.$bp-celular) {
+  main {
+    padding: var(--espaco-16);
+  }
+}

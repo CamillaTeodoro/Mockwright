@@ -1,0 +1,14 @@
+// Estilos globais: tokens, tema do Material e aparência das peças do Material.
+// Não usar ::ng-deep nem classes internas do Material (.mat-*, .mdc-*).
+@use './styles/tokens';
+@use './styles/material-sistema' as sistema;
+@use './styles/base';
+@use './styles/botoes';
+@use './styles/campos';
+@use './styles/pecas';
+
+@include sistema.tema;
+@include base.estilos;
+@include botoes.estilos;
+@include campos.estilos;
+@include pecas.estilos;

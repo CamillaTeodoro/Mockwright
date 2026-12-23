@@ -1,0 +1,16 @@
+<mat-card appearance="outlined">
+  <div class="rotulo">
+    <span class="quadro" [attr.data-tom]="tom()">
+      <mat-icon aria-hidden="true">{{ icone() }}</mat-icon>
+    </span>
+    <span>{{ rotulo() }}</span>
+  </div>
+  <div class="valor">{{ valor() }}</div>
+  <div class="variacao" [attr.data-avaliacao]="variacaoAvaliacao()">
+    <span aria-hidden="true"
+      >{{ seta() }} {{ variacaoTexto() }}
+      <span class="complemento">{{ variacaoComplemento() }}</span></span
+    >
+    <span class="cdk-visually-hidden">{{ textoLeitor() }}</span>
+  </div>
+</mat-card>

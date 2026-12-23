@@ -1,0 +1,4 @@
+// Breakpoints do projeto. Uso no componente: @use 'breakpoints' as bp;
+// @media (max-width: bp.$bp-tablet) { ... }
+$bp-tablet: 1100px;
+$bp-celular: 760px;

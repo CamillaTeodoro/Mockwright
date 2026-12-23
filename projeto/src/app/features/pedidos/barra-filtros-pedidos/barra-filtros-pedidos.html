@@ -1,0 +1,80 @@
+<div
+  class="barra"
+  role="search"
+  aria-label="Filtros de pedidos"
+  i18n-aria-label
+  [formGroup]="campos"
+>
+  <mat-form-field class="busca">
+    <input
+      matInput
+      type="search"
+      autocomplete="off"
+      formControlName="busca"
+      placeholder="Buscar por número ou cliente"
+      i18n-placeholder
+      aria-label="Buscar pedidos"
+      i18n-aria-label
+      (input)="aoDigitar()"
+    />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-select
+      formControlName="situacao"
+      aria-label="Situação"
+      i18n-aria-label
+      (selectionChange)="emitir()"
+    >
+      @for (opcao of situacoes; track opcao.valor) {
+        <mat-option [value]="opcao.valor">{{ opcao.rotulo }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-select
+      formControlName="periodo"
+      aria-label="Período"
+      i18n-aria-label
+      (selectionChange)="emitir()"
+    >
+      @for (opcao of periodos; track opcao.valor) {
+        <mat-option [value]="opcao.valor">{{ opcao.rotulo }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-button type="button" (click)="limpar()" i18n>Limpar filtros</button>
+
+  <div class="colunas">
+    <span class="colunas-texto" i18n>Colunas</span>
+    <button
+      mat-icon-button
+      type="button"
+      aria-label="Configurar colunas"
+      i18n-aria-label
+      [matMenuTriggerFor]="menu"
+      (menuOpened)="focarPrimeiraCaixa()"
+    >
+      <mat-icon>view_column</mat-icon>
+    </button>
+  </div>
+</div>
+
+<mat-menu #menu="matMenu" xPosition="before">
+  <ng-template matMenuContent>
+    <div class="caixas">
+      @for (coluna of colunas; track coluna.valor; let indice = $index) {
+        <mat-checkbox
+          [checked]="marcadas().includes(coluna.valor)"
+          (change)="aoMarcar(coluna.valor, $event.checked)"
+          (click)="$event.stopPropagation()"
+          (keydown)="aoTeclar($event, indice)"
+        >
+          {{ coluna.rotulo }}
+        </mat-checkbox>
+      }
+    </div>
+  </ng-template>
+</mat-menu>
